@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { TypewriterEffect } from "./typewriter-effect";
 import { BlurFade } from "./blur-fade";
+import profilePhoto from "@/assets/profile-photo.png";
 
 function ElegantShape({
   className,
@@ -72,12 +73,11 @@ function ElegantShape({
 }
 
 const roles = [
-  "Software Engineer",
-  "Web Developer",
+  "Student",
+  "Data Science",
   "AI/ML Enthusiast",
-  "Game Developer",
-  "Data Scientist",
-  "SaaS Builder",
+  "Web Development",
+  "Game Development",
 ];
 
 function HeroGeometric({
@@ -139,39 +139,52 @@ function HeroGeometric({
       </div>
 
       <div className="relative z-10 container mx-auto px-4 md:px-6">
-        <div className="max-w-4xl text-left md:text-left md:ml-8 lg:ml-16">
-          <BlurFade delay={0.3} inView>
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-4 tracking-tight font-display">
-              <span className="bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/80">
-                {title1}
-              </span>
-              <br />
-              <span className="text-gradient-accent">
-                {title2}
-              </span>
-            </h1>
-          </BlurFade>
+        <div className="max-w-5xl flex flex-col md:flex-row items-center gap-8 md:gap-16 md:ml-8 lg:ml-16">
+          <div className="flex-1 text-left">
+            <BlurFade delay={0.3} inView>
+              <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-4 tracking-tight font-display">
+                <span className="bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/80">
+                  {title1}
+                </span>
+                <br />
+                <span className="text-gradient-accent">
+                  {title2}
+                </span>
+              </h1>
+            </BlurFade>
 
-          <BlurFade delay={0.5} inView>
-            <div className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 font-light">
-              <TypewriterEffect words={roles} />
-            </div>
-          </BlurFade>
+            <BlurFade delay={0.5} inView>
+              <div className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 font-light">
+                <TypewriterEffect words={roles} />
+              </div>
+            </BlurFade>
 
-          <BlurFade delay={0.7} inView>
-            <div className="flex flex-wrap gap-4 justify-start">
-              <a
-                href="#portfolio"
-                className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
-              >
-                View My Work
-              </a>
-              <a
-                href="#contact"
-                className="px-8 py-4 rounded-full glass hover:bg-card/80 transition-colors font-medium"
-              >
-                Get in Touch
-              </a>
+            <BlurFade delay={0.7} inView>
+              <div className="flex flex-wrap gap-4 justify-start">
+                <a
+                  href="#portfolio"
+                  className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
+                >
+                  View My Work
+                </a>
+                <a
+                  href="#contact"
+                  className="px-8 py-4 rounded-full glass hover:bg-card/80 transition-colors font-medium"
+                >
+                  Get in Touch
+                </a>
+              </div>
+            </BlurFade>
+          </div>
+
+          <BlurFade delay={0.4} inView>
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex-shrink-0">
+              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/20 to-cyan-500/20 blur-2xl" />
+              <img
+                src={profilePhoto}
+                alt="Sanzhar Ilichbekov"
+                className="relative w-full h-full object-cover rounded-2xl border border-border/30 shadow-xl"
+              />
             </div>
           </BlurFade>
         </div>
