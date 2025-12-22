@@ -109,11 +109,12 @@ function Scene() {
   }, [])
 
   useEffect(() => {
-    dotMaterial.uniforms.dotColor.value.setHex(0x00d4aa)
+    dotMaterial.uniforms.dotColor.value.setHex(0x00ccaa)
     dotMaterial.uniforms.bgColor.value.setHex(0x050505)
-    dotMaterial.uniforms.dotOpacity.value = 0.04
-    dotMaterial.uniforms.gridSize.value = 80
-  }, [dotMaterial])
+    dotMaterial.uniforms.dotOpacity.value = 0.08
+    dotMaterial.uniforms.gridSize.value = 60
+    dotMaterial.uniforms.mouseTrail.value = trail
+  }, [dotMaterial, trail])
 
   useFrame((state) => {
     dotMaterial.uniforms.time.value = state.clock.elapsedTime
