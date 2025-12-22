@@ -64,7 +64,7 @@ export function SocialIcons({ socials = defaultSocials, className }: SocialIcons
           {/* Glow effect */}
           <div 
             className={cn(
-              "absolute -inset-4 rounded-full bg-primary/20 blur-xl transition-opacity duration-300",
+              "absolute -inset-4 rounded-full bg-foreground/20 blur-xl transition-opacity duration-300",
               hoveredIndex === index ? "opacity-100" : "opacity-0"
             )}
           />
@@ -74,7 +74,7 @@ export function SocialIcons({ socials = defaultSocials, className }: SocialIcons
             className={cn(
               "relative z-10 p-4 rounded-2xl border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-300",
               hoveredIndex === index 
-                ? "text-primary scale-110 border-primary/50 bg-primary/10" 
+                ? "text-foreground scale-110 border-foreground/50 bg-foreground/10" 
                 : "text-muted-foreground hover:text-foreground"
             )}
           >
@@ -86,7 +86,7 @@ export function SocialIcons({ socials = defaultSocials, className }: SocialIcons
             className={cn(
               "mt-3 text-sm font-medium transition-all duration-300",
               hoveredIndex === index 
-                ? "text-primary opacity-100 translate-y-0" 
+                ? "text-foreground opacity-100 translate-y-0" 
                 : "text-muted-foreground opacity-0 translate-y-2"
             )}
           >
