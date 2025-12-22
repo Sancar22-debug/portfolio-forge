@@ -128,22 +128,17 @@ const TechLogos = {
       <path d="M108 108L108 148L148 148L148 108L108 108Z" fill="white"/>
     </svg>
   ),
-  lua: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="128" cy="128" r="128" fill="#000080"/>
-      <circle cx="128" cy="128" r="80" stroke="white" strokeWidth="16"/>
-      <circle cx="180" cy="76" r="24" fill="white"/>
-    </svg>
-  ),
 };
 
 export function TechMarquee() {
-  const techs = Object.entries(TechLogos);
+  // Remove Next.js and Lua from the marquee
+  const excludeKeys = ['nextjs', 'lua'];
+  const techs = Object.entries(TechLogos).filter(([key]) => !excludeKeys.includes(key));
 
   return (
     <div className="py-16 border-y border-border/30">
       <div className="container mx-auto px-4 md:px-6 mb-8">
-        <p className="text-center text-muted-foreground text-sm uppercase tracking-widest">Technologies I Work With</p>
+        <p className="text-center text-muted-foreground text-sm uppercase tracking-widest">Technologies I Worked With</p>
       </div>
       <div className="flex justify-center">
         <Marquee pauseOnHover speed={40} className="max-w-6xl mx-auto">
