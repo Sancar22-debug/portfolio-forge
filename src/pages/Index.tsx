@@ -4,12 +4,10 @@ import { TechMarquee } from "@/components/TechMarquee";
 import { Portfolio } from "@/components/Portfolio";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
-import { PixelCursorTrail } from "@/components/ui/pixel-trail";
 
 const Index = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <PixelCursorTrail />
+    <div className="min-h-screen bg-background text-foreground scroll-smooth">
       <Header />
       
       {/* Hero Section */}

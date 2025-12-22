@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import { Trophy, Code, GraduationCap, Briefcase, Languages, Heart, Gamepad2, MapPin } from "lucide-react";
+import { Trophy, Code, GraduationCap, Briefcase, Languages, Heart, Gamepad2, MapPin, Image } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { OrbitalClock } from "@/components/ui/orbital-clock";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 import kurultaiLogo from "@/assets/kurultai-logo.png";
 
 const skills = [
@@ -19,7 +20,7 @@ const languages = [
 
 const highlights = [
   "ICPC Top 30",
-  "NASA Global Nominee",
+  "NASA Space Apps Hackathon Global Nominee",
   "Finalist Start Up Nation Kyrgyzstan — Top 50 from 400 Startups",
 ];
 
@@ -238,6 +239,33 @@ export function About() {
             </SpotlightCard>
           </motion.div>
         </div>
+
+        {/* Image Carousel */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="mt-12"
+        >
+          <div className="flex items-center gap-2 mb-6">
+            <Image className="text-primary" size={20} />
+            <h3 className="font-display font-semibold text-lg">Gallery</h3>
+          </div>
+          <Carousel className="w-full">
+            <CarouselContent className="-ml-4">
+              {[1, 2, 3, 4, 5, 6].map((index) => (
+                <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <div className="aspect-video rounded-xl bg-muted/30 border border-border/50 flex items-center justify-center">
+                    <span className="text-muted-foreground text-sm">Image {index}</span>
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="left-2" />
+            <CarouselNext className="right-2" />
+          </Carousel>
+        </motion.div>
       </div>
     </section>
   );
