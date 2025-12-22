@@ -37,7 +37,6 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="mb-12 text-center"
         >
-          <span className="section-label mb-4 block">About</span>
           <h2 className="text-4xl md:text-5xl font-display font-bold pb-2">
             About <span className="text-gradient-accent">Me</span>
           </h2>
