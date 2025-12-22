@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Circle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TypewriterEffect } from "./typewriter-effect";
+import { BlurFade } from "./blur-fade";
 
 function ElegantShape({
   className,
@@ -70,16 +71,21 @@ function ElegantShape({
   );
 }
 
+const roles = [
+  "Software Engineer",
+  "Web Developer",
+  "AI/ML Enthusiast",
+  "Game Developer",
+  "Data Scientist",
+  "SaaS Builder",
+];
+
 function HeroGeometric({
-  badge = "Design Collective",
-  title1 = "Elevate Your Digital Vision",
-  title2 = "Crafting Exceptional Websites",
-  subtitle = "",
+  title1 = "Sanzhar",
+  title2 = "Ilichbekov",
 }: {
-  badge?: string;
   title1?: string;
   title2?: string;
-  subtitle?: string;
 }) {
   return (
     <div className="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-background">
@@ -133,25 +139,9 @@ function HeroGeometric({
       </div>
 
       <div className="relative z-10 container mx-auto px-4 md:px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8 md:mb-12"
-          >
-            <Circle className="h-2 w-2 fill-primary text-primary" />
-            <span className="text-sm text-muted-foreground tracking-wide font-medium">
-              {badge}
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
-          >
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-6 md:mb-8 tracking-tight font-display">
+        <div className="max-w-4xl text-left md:text-left md:ml-8 lg:ml-16">
+          <BlurFade delay={0.3} inView>
+            <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-4 tracking-tight font-display">
               <span className="bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/80">
                 {title1}
               </span>
@@ -160,37 +150,30 @@ function HeroGeometric({
                 {title2}
               </span>
             </h1>
-          </motion.div>
+          </BlurFade>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.9, ease: "easeOut" }}
-          >
-            <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground mb-10 leading-relaxed font-light tracking-wide max-w-2xl mx-auto px-4">
-              {subtitle}
-            </p>
-          </motion.div>
+          <BlurFade delay={0.5} inView>
+            <div className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 font-light">
+              <TypewriterEffect words={roles} />
+            </div>
+          </BlurFade>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 1.1, ease: "easeOut" }}
-            className="flex flex-wrap gap-4 justify-center"
-          >
-            <a
-              href="#portfolio"
-              className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
-            >
-              View My Work
-            </a>
-            <a
-              href="#contact"
-              className="px-8 py-4 rounded-full glass hover:bg-card/80 transition-colors font-medium"
-            >
-              Get in Touch
-            </a>
-          </motion.div>
+          <BlurFade delay={0.7} inView>
+            <div className="flex flex-wrap gap-4 justify-start">
+              <a
+                href="#portfolio"
+                className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
+              >
+                View My Work
+              </a>
+              <a
+                href="#contact"
+                className="px-8 py-4 rounded-full glass hover:bg-card/80 transition-colors font-medium"
+              >
+                Get in Touch
+              </a>
+            </div>
+          </BlurFade>
         </div>
       </div>
 

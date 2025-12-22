@@ -1,26 +1,6 @@
 import { motion } from "framer-motion";
-import { Mail, Linkedin, Github, MapPin, Phone } from "lucide-react";
-
-const contactLinks = [
-  {
-    icon: <Mail size={24} />,
-    label: "Email",
-    value: "sancarilichbekov@gmail.com",
-    href: "mailto:sancarilichbekov@gmail.com",
-  },
-  {
-    icon: <Linkedin size={24} />,
-    label: "LinkedIn",
-    value: "Sanzhar Ilichbekov",
-    href: "https://www.linkedin.com/in/sanzhar-ilichbekov-64340025b/",
-  },
-  {
-    icon: <Github size={24} />,
-    label: "GitHub",
-    value: "Sancar22-debug",
-    href: "https://github.com/Sancar22-debug",
-  },
-];
+import { MapPin } from "lucide-react";
+import { SocialIcons } from "@/components/ui/social-icons";
 
 export function Contact() {
   return (
@@ -39,8 +19,8 @@ export function Contact() {
           <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
             Let's <span className="text-gradient-accent">Connect</span>
           </h2>
-          <p className="text-muted-foreground text-lg max-w-xl mx-auto">
-            I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+          <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-12">
+            Open to new projects and opportunities.
           </p>
         </motion.div>
 
@@ -51,39 +31,14 @@ export function Contact() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="max-w-2xl mx-auto"
         >
-          <div className="grid gap-4 md:gap-6">
-            {contactLinks.map((link, index) => (
-              <motion.a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith("http") ? "_blank" : undefined}
-                rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: 0.1 * index }}
-                className="group card-elevated p-6 flex items-center gap-6 hover-lift"
-              >
-                <div className="p-4 rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                  {link.icon}
-                </div>
-                <div className="flex-1">
-                  <p className="text-sm text-muted-foreground mb-1">{link.label}</p>
-                  <p className="font-medium text-lg">{link.value}</p>
-                </div>
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground">
-                  →
-                </div>
-              </motion.a>
-            ))}
-          </div>
+          <SocialIcons />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-12 text-center"
+            className="mt-16 text-center"
           >
             <div className="flex items-center justify-center gap-2 text-muted-foreground">
               <MapPin size={16} />
