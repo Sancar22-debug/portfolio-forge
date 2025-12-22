@@ -1,29 +1,33 @@
 'use client';
 import { cn } from '@/lib/utils';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 type DottedSurfaceProps = Omit<React.HTMLAttributes<HTMLDivElement>, 'ref'>;
 
 export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
 	const containerRef = useRef<HTMLDivElement>(null);
-	const sceneRef = useRef<{
-		scene: THREE.Scene;
-		camera: THREE.PerspectiveCamera;
-		renderer: THREE.WebGLRenderer;
-		animationId: number;
-	} | null>(null);
+	const [isReady, setIsReady] = useState(false);
 
 	useEffect(() => {
-		if (!containerRef.current) return;
+		// Wait for DOM to be ready
+		const timer = setTimeout(() => setIsReady(true), 100);
+		return () => clearTimeout(timer);
+	}, []);
+
+	useEffect(() => {
+		if (!containerRef.current || !isReady) return;
 
 		const container = containerRef.current;
-		const width = container.clientWidth;
-		const height = container.clientHeight;
+		const rect = container.getBoundingClientRect();
+		const width = rect.width || window.innerWidth;
+		const height = rect.height || 600;
 
-		const SEPARATION = 80;
-		const AMOUNTX = 50;
-		const AMOUNTY = 50;
+		if (width === 0 || height === 0) return;
+
+		const SEPARATION = 100;
+		const AMOUNTX = 40;
+		const AMOUNTY = 40;
 
 		// Scene setup
 		const scene = new THREE.Scene();
@@ -34,7 +38,7 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
 			1,
 			10000,
 		);
-		camera.position.set(0, 400, 800);
+		camera.position.set(0, 300, 600);
 		camera.lookAt(0, 0, 0);
 
 		const renderer = new THREE.WebGLRenderer({
@@ -65,12 +69,12 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
 			new THREE.Float32BufferAttribute(positions, 3),
 		);
 
-		// Create material with white color
+		// Create material with white/cyan color
 		const material = new THREE.PointsMaterial({
-			size: 4,
-			color: 0xffffff,
+			size: 6,
+			color: 0x66cccc,
 			transparent: true,
-			opacity: 0.6,
+			opacity: 0.8,
 			sizeAttenuation: true,
 		});
 
@@ -91,20 +95,21 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
 				for (let iy = 0; iy < AMOUNTY; iy++) {
 					const index = i * 3;
 					positionsArray[index + 1] =
-						Math.sin((ix + count) * 0.3) * 30 +
-						Math.sin((iy + count) * 0.5) * 30;
+						Math.sin((ix + count) * 0.3) * 40 +
+						Math.sin((iy + count) * 0.5) * 40;
 					i++;
 				}
 			}
 
 			positionAttribute.needsUpdate = true;
 			renderer.render(scene, camera);
-			count += 0.05;
+			count += 0.03;
 		};
 
 		const handleResize = () => {
-			const newWidth = container.clientWidth;
-			const newHeight = container.clientHeight;
+			const newRect = container.getBoundingClientRect();
+			const newWidth = newRect.width || window.innerWidth;
+			const newHeight = newRect.height || 600;
 			camera.aspect = newWidth / newHeight;
 			camera.updateProjectionMatrix();
 			renderer.setSize(newWidth, newHeight);
@@ -113,43 +118,34 @@ export function DottedSurface({ className, ...props }: DottedSurfaceProps) {
 		window.addEventListener('resize', handleResize);
 		animate();
 
-		sceneRef.current = {
-			scene,
-			camera,
-			renderer,
-			animationId,
-		};
-
 		return () => {
 			window.removeEventListener('resize', handleResize);
+			cancelAnimationFrame(animationId);
 
-			if (sceneRef.current) {
-				cancelAnimationFrame(sceneRef.current.animationId);
-
-				sceneRef.current.scene.traverse((object) => {
-					if (object instanceof THREE.Points) {
-						object.geometry.dispose();
-						if (Array.isArray(object.material)) {
-							object.material.forEach((mat) => mat.dispose());
-						} else {
-							object.material.dispose();
-						}
+			scene.traverse((object) => {
+				if (object instanceof THREE.Points) {
+					object.geometry.dispose();
+					if (Array.isArray(object.material)) {
+						object.material.forEach((mat) => mat.dispose());
+					} else {
+						object.material.dispose();
 					}
-				});
-
-				sceneRef.current.renderer.dispose();
-
-				if (container && sceneRef.current.renderer.domElement) {
-					container.removeChild(sceneRef.current.renderer.domElement);
 				}
+			});
+
+			renderer.dispose();
+
+			if (container && renderer.domElement && container.contains(renderer.domElement)) {
+				container.removeChild(renderer.domElement);
 			}
 		};
-	}, []);
+	}, [isReady]);
 
 	return (
 		<div
 			ref={containerRef}
-			className={cn('absolute inset-0 -z-10 overflow-hidden', className)}
+			className={cn('absolute inset-0 z-0 overflow-hidden pointer-events-none', className)}
+			style={{ minHeight: '100%' }}
 			{...props}
 		/>
 	);
