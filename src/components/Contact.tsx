@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { SocialIcons } from "@/components/ui/social-icons";
+import { DotShaderBackground } from "@/components/ui/dot-shader-background";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32 relative">
-      <div className="absolute inset-0 bg-gradient-to-t from-primary/[0.03] via-transparent to-transparent pointer-events-none" />
+    <section id="contact" className="py-24 md:py-32 relative min-h-[60vh] overflow-hidden">
+      <DotShaderBackground />
       
       <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center justify-center">
         <motion.div
