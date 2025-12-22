@@ -4,16 +4,16 @@ import { DotShaderBackground } from "@/components/ui/dot-shader-background";
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32 relative min-h-[60vh] overflow-hidden">
+    <section id="contact" className="relative min-h-[70vh] overflow-hidden flex items-center justify-center">
       <DotShaderBackground />
       
-      <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center justify-center">
+      <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center justify-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="mb-10"
         >
           <span className="section-label mb-4 block">4. Contact</span>
           <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
@@ -29,7 +29,6 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="w-full flex justify-center"
         >
           <SocialIcons />
         </motion.div>
