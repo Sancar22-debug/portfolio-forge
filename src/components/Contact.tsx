@@ -14,7 +14,6 @@ export function Contact() {
           transition={{ duration: 0.6 }}
           className="mb-10"
         >
-          <span className="section-label mb-4 block">4. Contact</span>
           <h2 className="text-4xl md:text-5xl font-display font-bold mb-4">
             Let's <span className="text-gradient-accent">Connect</span>
           </h2>

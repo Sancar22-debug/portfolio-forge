@@ -102,7 +102,6 @@ const ScrambledTitle: React.FC = () => {
       const phrases = [
         'Hello, World',
         'I am Sanzhar',
-        'Software Engineer',
         'From Kyrgyzstan',
         'Welcome to my',
         'Portfolio'
