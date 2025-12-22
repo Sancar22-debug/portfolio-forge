@@ -41,6 +41,9 @@ export function About() {
           <h2 className="text-4xl md:text-5xl font-display font-bold pb-2">
             About <span className="text-gradient-accent">Me</span>
           </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto mt-4 leading-relaxed">
+            Hi! My name is Sanzhar and I am from Kyrgyzstan. I am a software engineering student who loves building games, websites, and solving problems with code. I enjoy learning new technologies and working on creative projects.
+          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
