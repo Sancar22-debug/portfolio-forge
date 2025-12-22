@@ -14,10 +14,8 @@ const Index = () => {
       {/* Hero Section */}
       <section id="home">
         <HeroGeometric
-          badge="Available for Projects"
           title1="Sanzhar"
           title2="Ilichbekov"
-          subtitle="Software Engineer crafting digital experiences across Game Development, Web Apps, SaaS, and AI/ML solutions."
         />
       </section>
 
