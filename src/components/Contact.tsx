@@ -1,12 +1,9 @@
 import { motion } from "framer-motion";
 import { SocialIcons } from "@/components/ui/social-icons";
-import { DotShaderBackground } from "@/components/ui/dot-shader-background";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative min-h-[70vh] overflow-hidden flex items-center justify-center">
-      <DotShaderBackground />
-      
+    <section id="contact" className="relative min-h-[60vh] flex items-center justify-center py-24">
       <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center justify-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
