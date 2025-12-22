@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { MapPin } from "lucide-react";
 import { SocialIcons } from "@/components/ui/social-icons";
 
 export function Contact() {
@@ -32,19 +31,6 @@ export function Contact() {
           className="max-w-2xl mx-auto"
         >
           <SocialIcons />
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="mt-16 text-center"
-          >
-            <div className="flex items-center justify-center gap-2 text-muted-foreground">
-              <MapPin size={16} />
-              <span>Bishkek, Kyrgyzstan</span>
-            </div>
-          </motion.div>
         </motion.div>
       </div>
     </section>

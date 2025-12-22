@@ -5,22 +5,22 @@ import { OrbitalClock } from "@/components/ui/orbital-clock";
 import kurultaiLogo from "@/assets/kurultai-logo.png";
 
 const skills = [
-  "Python", "C#", "C++", "JavaScript", "TypeScript", "React", "Next.js",
-  "Tailwind", "PyTorch", "Pandas", "SQL", "Django", "FastAPI", "Git",
-  "Roblox Studio", "Lua", "OpenCV", "NumPy", "Matplotlib"
+  "Python", "C#", "C++", "JavaScript", "TypeScript", "React",
+  "Tailwind", "PyTorch", "Pandas", "SQL", "Django", "FastAPI", "Git/GitHub",
+  "Roblox Studio", "OpenCV", "NumPy", "Matplotlib"
 ];
 
 const languages = [
   { name: "Kyrgyz", level: "Native" },
   { name: "Russian", level: "Fluent" },
-  { name: "English", level: "IELTS 7" },
-  { name: "Turkish", level: "Upper-Int" },
+  { name: "English", level: "Advanced C1 (IELTS Band 7)" },
+  { name: "Turkish", level: "Upper-Intermediate" },
 ];
 
 const highlights = [
   "ICPC Top 30",
   "NASA Global Nominee",
-  "Top 50/400 Startups",
+  "Finalist Start Up Nation Kyrgyzstan — Top 50 from 400 Startups",
 ];
 
 export function About() {
@@ -37,12 +37,12 @@ export function About() {
           className="mb-12 text-center"
         >
           <span className="section-label mb-4 block">About</span>
-          <h2 className="text-4xl md:text-5xl font-display font-bold">
-            My <span className="text-gradient-accent">Story</span>
+          <h2 className="text-4xl md:text-5xl font-display font-bold pb-2">
+            About <span className="text-gradient-accent">Me</span>
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
           {/* Clock + Location */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -51,7 +51,7 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <SpotlightCard 
-              className="h-full flex flex-col items-center justify-center py-8"
+              className="h-full min-h-[200px] flex flex-col items-center justify-center py-8"
               spotlightColor="rgba(99, 102, 241, 0.15)"
             >
               <OrbitalClock />
@@ -71,19 +71,19 @@ export function About() {
             className="lg:col-span-2"
           >
             <SpotlightCard 
-              className="h-full"
+              className="h-full min-h-[200px]"
               spotlightColor="rgba(236, 72, 153, 0.15)"
             >
               <div className="flex items-center gap-3 mb-4">
                 <img src={kurultaiLogo} alt="Kurultai" className="w-12 h-12 rounded-xl object-contain" />
                 <div>
                   <h3 className="font-display font-semibold text-lg">Kurultai Startup</h3>
-                  <p className="text-muted-foreground text-sm">Software Engineer</p>
+                  <p className="text-muted-foreground text-sm">Software Engineer • Current</p>
                 </div>
               </div>
               <div className="flex items-center gap-2 mb-3">
                 <Gamepad2 className="text-primary" size={18} />
-                <span className="font-medium">EPOS Game</span>
+                <span className="font-medium">EPOS Project</span>
               </div>
               <p className="text-muted-foreground text-sm leading-relaxed">
                 2D pixel game exploring Kyrgyz culture & history through interactive gameplay.
@@ -99,7 +99,7 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <SpotlightCard 
-              className="h-full"
+              className="h-full min-h-[200px]"
               spotlightColor="rgba(250, 204, 21, 0.15)"
             >
               <div className="flex items-center gap-2 mb-4">
@@ -108,7 +108,7 @@ export function About() {
               </div>
               <div className="space-y-2">
                 {highlights.map((item) => (
-                  <div key={item} className="px-3 py-2 rounded-lg bg-muted/50 text-sm">
+                  <div key={item} className="px-3 py-2 rounded-lg bg-muted/50 text-sm leading-relaxed">
                     {item}
                   </div>
                 ))}
@@ -123,7 +123,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.25 }}
           >
-            <SpotlightCard spotlightColor="rgba(34, 197, 94, 0.15)">
+            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(34, 197, 94, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <GraduationCap className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Education</h3>
@@ -134,7 +134,7 @@ export function About() {
                   <p className="text-muted-foreground text-xs">Software Eng • GPA 3.4</p>
                 </div>
                 <div>
-                  <p className="font-medium">Carlisle High, USA</p>
+                  <p className="font-medium">Carlisle High School, USA</p>
                   <p className="text-muted-foreground text-xs">GPA 3.65 • Honor Roll</p>
                 </div>
               </div>
@@ -148,7 +148,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <SpotlightCard spotlightColor="rgba(168, 85, 247, 0.15)">
+            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(168, 85, 247, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Briefcase className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Experience</h3>
@@ -160,7 +160,7 @@ export function About() {
                 </div>
                 <div>
                   <p className="font-medium">Tutor, Informatics</p>
-                  <p className="text-muted-foreground text-xs">50+ students • AUCA</p>
+                  <p className="text-muted-foreground text-xs">50+ students • TSI AUCA</p>
                 </div>
               </div>
             </SpotlightCard>
@@ -174,7 +174,7 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.35 }}
             className="lg:col-span-2"
           >
-            <SpotlightCard spotlightColor="rgba(59, 130, 246, 0.15)">
+            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(59, 130, 246, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Code className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Tech Stack</h3>
@@ -183,7 +183,7 @@ export function About() {
                 {skills.map((skill) => (
                   <span
                     key={skill}
-                    className="px-3 py-1.5 rounded-full text-sm bg-muted/50 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                    className="px-3 py-2 rounded-full text-sm bg-muted/30 text-foreground/80 hover:text-foreground hover:bg-muted/50 transition-colors"
                   >
                     {skill}
                   </span>
@@ -199,14 +199,14 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <SpotlightCard spotlightColor="rgba(14, 165, 233, 0.15)">
+            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(14, 165, 233, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Languages className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Languages</h3>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-3">
                 {languages.map((lang) => (
-                  <div key={lang.name} className="flex justify-between text-sm">
+                  <div key={lang.name} className="flex justify-between items-center text-sm">
                     <span>{lang.name}</span>
                     <span className="text-muted-foreground text-xs">{lang.level}</span>
                   </div>
@@ -223,7 +223,7 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.45 }}
             className="lg:col-span-3"
           >
-            <SpotlightCard spotlightColor="rgba(244, 63, 94, 0.15)">
+            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(244, 63, 94, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Heart className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Interests</h3>

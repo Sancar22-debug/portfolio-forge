@@ -82,7 +82,7 @@ const Slide = ({ slide, index, current, handleSlideClick }: SlideProps) => {
         }}
       >
         <div
-          className="absolute top-0 left-0 w-full h-full bg-card/20 rounded-2xl overflow-hidden transition-all duration-150 ease-out border border-border/30"
+          className="absolute top-0 left-0 w-full h-full bg-transparent rounded-2xl overflow-hidden transition-all duration-150 ease-out border border-white/10"
           style={{
             transform:
               current === index
@@ -93,14 +93,14 @@ const Slide = ({ slide, index, current, handleSlideClick }: SlideProps) => {
           <img
             className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-600 ease-in-out"
             style={{
-              opacity: current === index ? 1 : 0.8,
+              opacity: current === index ? 1 : 0.6,
             }}
             alt={title}
             src={src}
             onLoad={imageLoaded}
           />
           {current === index && (
-            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
           )}
         </div>
 
@@ -137,13 +137,13 @@ const CarouselControl = ({
 }: CarouselControlProps) => {
   return (
     <button
-      className={`w-10 h-10 flex items-center justify-center rounded-full border border-border/50 bg-card/50 backdrop-blur-sm transition-all duration-200 hover:bg-card hover:border-primary/50 ${
+      className={`w-10 h-10 flex items-center justify-center rounded-full border border-white/20 bg-white/5 backdrop-blur-md transition-all duration-200 hover:bg-white/10 hover:border-white/40 ${
         type === "previous" ? "rotate-180" : ""
       }`}
       title={title}
       onClick={handleClick}
     >
-      <IconArrowNarrowRight className="text-foreground w-5 h-5" />
+      <IconArrowNarrowRight className="text-white w-5 h-5" />
     </button>
   );
 };
