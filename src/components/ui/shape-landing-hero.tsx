@@ -139,8 +139,8 @@ function HeroGeometric({
       </div>
 
       <div className="relative z-10 container mx-auto px-4 md:px-6">
-        <div className="max-w-5xl flex flex-col md:flex-row items-center gap-8 md:gap-16 md:ml-8 lg:ml-16">
-          <div className="flex-1 text-left">
+        <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 mx-auto">
+          <div className="flex-1 text-left md:ml-8 lg:ml-16">
             <BlurFade delay={0.3} inView>
               <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-4 tracking-tight font-display">
                 <span className="bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/80">
@@ -178,12 +178,11 @@ function HeroGeometric({
           </div>
 
           <BlurFade delay={0.4} inView>
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 flex-shrink-0">
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/20 to-cyan-500/20 blur-2xl" />
+            <div className="flex-shrink-0 md:mr-8 lg:mr-16">
               <img
                 src={profilePhoto}
                 alt="Sanzhar Ilichbekov"
-                className="relative w-full h-full object-cover rounded-2xl border border-border/30 shadow-xl"
+                className="w-72 h-auto md:w-80 lg:w-96 object-contain drop-shadow-2xl"
               />
             </div>
           </BlurFade>
