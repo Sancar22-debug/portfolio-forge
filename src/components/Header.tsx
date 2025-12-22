@@ -24,13 +24,6 @@ export function Header() {
       <div className="mx-4 md:mx-8 mt-4">
         <nav className="glass-strong rounded-2xl px-6 py-4">
           <div className="flex items-center justify-between">
-            {/* Logo */}
-            <a href="#home" className="flex items-center">
-              <span className="font-display font-semibold text-lg">
-                Sanzhar Portfolio
-              </span>
-            </a>
-
             {/* Desktop Nav */}
             <div className="hidden md:flex items-center gap-8">
               {navItems.map((item) => (
