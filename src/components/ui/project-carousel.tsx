@@ -178,14 +178,14 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
 
               {/* Title overlay */}
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="text-2xl md:text-3xl font-display font-bold text-white">
+              <div className="absolute bottom-0 left-0 right-0 p-4 md:p-6">
+                <div className="flex items-start justify-between gap-3 md:gap-4">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-lg md:text-2xl lg:text-3xl font-display font-bold text-white truncate">
                       {slide.title}
                     </h3>
                     {slide.subtitle && (
-                      <p className="text-white/70 mt-1">{slide.subtitle}</p>
+                      <p className="text-white/70 mt-1 text-sm md:text-base truncate">{slide.subtitle}</p>
                     )}
                   </div>
                   {slide.githubUrl && (
@@ -194,10 +194,10 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 shrink-0"
+                      className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 shrink-0"
                       title="View on GitHub"
                     >
-                      <Github className="w-5 h-5" />
+                      <Github className="w-4 h-4 md:w-5 md:h-5" />
                     </a>
                   )}
                 </div>

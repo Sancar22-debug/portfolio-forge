@@ -272,23 +272,25 @@ export function Portfolio() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-2 mb-12"
+          className="flex justify-center mb-12 overflow-x-auto scrollbar-hide -mx-4 px-4 md:mx-0 md:px-0"
         >
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setActiveCategory(cat.value)}
-              className={cn(
-                "inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300",
-                activeCategory === cat.value
-                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
-                  : "glass hover:bg-card/80 text-muted-foreground hover:text-foreground"
-              )}
-            >
-              {cat.icon}
-              {cat.label}
-            </button>
-          ))}
+          <div className="flex gap-2 min-w-max">
+            {categories.map((cat) => (
+              <button
+                key={cat.value}
+                onClick={() => setActiveCategory(cat.value)}
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-4 py-2.5 md:px-6 md:py-3 rounded-full text-xs md:text-sm font-medium transition-all duration-300 whitespace-nowrap",
+                  activeCategory === cat.value
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
+                    : "glass hover:bg-card/80 text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {cat.icon}
+                {cat.label}
+              </button>
+            ))}
+          </div>
         </motion.div>
 
         {/* Project Carousel */}
