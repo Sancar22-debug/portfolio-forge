@@ -4,22 +4,31 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { OrbitalClock } from "@/components/ui/orbital-clock";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 import kurultaiLogo from "@/assets/kurultai-logo.png";
+import demoday from "@/assets/Gallery/Demoday1-517.jpg";
+import photo1 from "@/assets/Gallery/photo_5352747248166572288_y.jpg";
+import photo2 from "@/assets/Gallery/photo_5352747248166572289_y.jpg";
+import photo3 from "@/assets/Gallery/photo_5352747248166572290_y.jpg";
+import photo4 from "@/assets/Gallery/photo_5352747248166572292_y.jpg";
+import photo5 from "@/assets/Gallery/photo_5352747248166572307_y.jpg";
+
+// Simple gallery images array
+const galleryImages = [demoday, photo1, photo2, photo3, photo4, photo5];
 
 const skills = [
   "Python", "C#", "C++", "JavaScript", "TypeScript", "React",
-  "Tailwind", "PyTorch", "Pandas", "SQL", "Django", "FastAPI", "Git/GitHub",
+  "PyTorch", "Pandas", "SQL", "Django", "FastAPI", "Git/GitHub",
   "Roblox Studio", "OpenCV", "NumPy", "Matplotlib"
 ];
 
 const languages = [
   { name: "Kyrgyz", level: "Native" },
   { name: "Russian", level: "Fluent" },
-  { name: "English", level: "Advanced C1 (IELTS Band 7)" },
+  { name: "English", level: "Advanced C1" },
   { name: "Turkish", level: "Upper-Intermediate" },
 ];
 
 const highlights = [
-  "ICPC Top 30",
+  "ICPC Top 30 Kyrgyzstan",
   "NASA Space Apps Hackathon Global Nominee",
   "Finalist Start Up Nation Kyrgyzstan — Top 50 from 400 Startups",
 ];
@@ -28,7 +37,7 @@ export function About() {
   return (
     <section id="about" className="py-24 md:py-32 relative">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-primary/[0.02] to-transparent pointer-events-none" />
-      
+
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -53,7 +62,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <SpotlightCard 
+            <SpotlightCard
               className="h-full min-h-[200px] flex flex-col items-center justify-center py-8"
               spotlightColor="rgba(99, 102, 241, 0.15)"
             >
@@ -73,7 +82,7 @@ export function About() {
             transition={{ duration: 0.6, delay: 0.15 }}
             className="lg:col-span-2"
           >
-            <SpotlightCard 
+            <SpotlightCard
               className="h-full min-h-[200px]"
               spotlightColor="rgba(236, 72, 153, 0.15)"
             >
@@ -101,7 +110,7 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <SpotlightCard 
+            <SpotlightCard
               className="h-full min-h-[200px]"
               spotlightColor="rgba(250, 204, 21, 0.15)"
             >
@@ -256,10 +265,14 @@ export function About() {
           </div>
           <Carousel className="w-full">
             <CarouselContent className="-ml-4">
-              {[1, 2, 3, 4, 5, 6].map((index) => (
+              {galleryImages.map((img, index) => (
                 <CarouselItem key={index} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                  <div className="aspect-video rounded-xl bg-muted/30 border border-border/50 flex items-center justify-center">
-                    <span className="text-muted-foreground text-sm">Image {index}</span>
+                  <div className="rounded-xl overflow-hidden border border-border/50 aspect-video">
+                    <img
+                      src={img}
+                      alt={`Gallery ${index + 1}`}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                 </CarouselItem>
               ))}

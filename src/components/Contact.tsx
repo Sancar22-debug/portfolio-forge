@@ -4,7 +4,7 @@ import { DottedSurface } from "@/components/ui/dotted-surface";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative min-h-[70vh] flex items-center justify-center py-24 overflow-hidden">
+    <section id="contact" className="relative min-h-[75vh] flex items-center justify-center py-24 overflow-hidden">
       <DottedSurface />
       <div className="container mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center justify-center text-center">
         <motion.div

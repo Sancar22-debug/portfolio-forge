@@ -1,212 +1,247 @@
 "use client";
-import { IconArrowNarrowRight } from "@tabler/icons-react";
-import { useState, useRef, useId, useEffect } from "react";
+import { IconArrowNarrowRight, IconArrowNarrowLeft } from "@tabler/icons-react";
+import { useState, useRef, useEffect } from "react";
+import { Play, Github } from "lucide-react";
 
 interface SlideData {
   title: string;
   subtitle?: string;
   src: string;
+  type?: "image" | "video";
+  githubUrl?: string;
 }
-
-interface SlideProps {
-  slide: SlideData;
-  index: number;
-  current: number;
-  handleSlideClick: (index: number) => void;
-}
-
-const Slide = ({ slide, index, current, handleSlideClick }: SlideProps) => {
-  const slideRef = useRef<HTMLLIElement>(null);
-
-  const xRef = useRef(0);
-  const yRef = useRef(0);
-  const frameRef = useRef<number>();
-
-  useEffect(() => {
-    const animate = () => {
-      if (!slideRef.current) return;
-
-      const x = xRef.current;
-      const y = yRef.current;
-
-      slideRef.current.style.setProperty("--x", `${x}px`);
-      slideRef.current.style.setProperty("--y", `${y}px`);
-
-      frameRef.current = requestAnimationFrame(animate);
-    };
-
-    frameRef.current = requestAnimationFrame(animate);
-
-    return () => {
-      if (frameRef.current) {
-        cancelAnimationFrame(frameRef.current);
-      }
-    };
-  }, []);
-
-  const handleMouseMove = (event: React.MouseEvent) => {
-    const el = slideRef.current;
-    if (!el) return;
-
-    const r = el.getBoundingClientRect();
-    xRef.current = event.clientX - (r.left + Math.floor(r.width / 2));
-    yRef.current = event.clientY - (r.top + Math.floor(r.height / 2));
-  };
-
-  const handleMouseLeave = () => {
-    xRef.current = 0;
-    yRef.current = 0;
-  };
-
-  const imageLoaded = (event: React.SyntheticEvent<HTMLImageElement>) => {
-    event.currentTarget.style.opacity = "1";
-  };
-
-  const { src, subtitle, title } = slide;
-
-  return (
-    <div className="[perspective:1200px] [transform-style:preserve-3d]">
-      <li
-        ref={slideRef}
-        className="flex flex-1 flex-col items-center justify-center relative text-center opacity-100 transition-all duration-300 ease-in-out w-[70vmin] h-[70vmin] mx-2 z-10"
-        onClick={() => handleSlideClick(index)}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          transform:
-            current !== index
-              ? "scale(0.98) rotateX(8deg)"
-              : "scale(1) rotateX(0deg)",
-          transition: "transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)",
-          transformOrigin: "bottom",
-        }}
-      >
-        <div
-          className="absolute top-0 left-0 w-full h-full bg-transparent rounded-2xl overflow-hidden transition-all duration-150 ease-out border border-white/10"
-          style={{
-            transform:
-              current === index
-                ? "translate3d(calc(var(--x) / 30), calc(var(--y) / 30), 0)"
-                : "none",
-          }}
-        >
-          <img
-            className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-600 ease-in-out"
-            style={{
-              opacity: current === index ? 1 : 0.6,
-            }}
-            alt={title}
-            src={src}
-            onLoad={imageLoaded}
-          />
-          {current === index && (
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-          )}
-        </div>
-
-        <article
-          className={`relative p-6 transition-opacity duration-1000 ease-in-out ${
-            current === index ? "opacity-100 visible" : "opacity-0 invisible"
-          }`}
-          style={{
-            transform: "translateY(200%)",
-          }}
-        >
-          <h2 className="text-xl md:text-2xl font-display font-bold text-foreground relative">
-            {title}
-          </h2>
-          {subtitle && (
-            <p className="text-sm text-muted-foreground mt-2">{subtitle}</p>
-          )}
-        </article>
-      </li>
-    </div>
-  );
-};
-
-interface CarouselControlProps {
-  type: string;
-  title: string;
-  handleClick: () => void;
-}
-
-const CarouselControl = ({
-  type,
-  title,
-  handleClick,
-}: CarouselControlProps) => {
-  return (
-    <button
-      className={`w-10 h-10 flex items-center justify-center rounded-full border border-white/20 bg-white/5 backdrop-blur-md transition-all duration-200 hover:bg-white/10 hover:border-white/40 ${
-        type === "previous" ? "rotate-180" : ""
-      }`}
-      title={title}
-      onClick={handleClick}
-    >
-      <IconArrowNarrowRight className="text-white w-5 h-5" />
-    </button>
-  );
-};
 
 interface ProjectCarouselProps {
   slides: SlideData[];
+  onSlideClick?: (index: number) => void;
 }
 
-export function ProjectCarousel({ slides }: ProjectCarouselProps) {
+export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) {
   const [current, setCurrent] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const handlePreviousClick = () => {
-    const previous = current - 1;
-    setCurrent(previous < 0 ? slides.length - 1 : previous);
+  const totalSlides = slides.length;
+
+  // Navigation with loop
+  const goToPrevious = () => {
+    setCurrent(current === 0 ? totalSlides - 1 : current - 1);
   };
 
-  const handleNextClick = () => {
-    const next = current + 1;
-    setCurrent(next === slides.length ? 0 : next);
+  const goToNext = () => {
+    setCurrent(current === totalSlides - 1 ? 0 : current + 1);
   };
 
+  const goToSlide = (index: number) => {
+    setCurrent(index);
+  };
+
+  // Handle click on slide
   const handleSlideClick = (index: number) => {
-    if (current !== index) {
-      setCurrent(index);
+    if (index === current && onSlideClick) {
+      onSlideClick(index);
+    } else {
+      goToSlide(index);
     }
   };
 
-  const id = useId();
+  // Mouse drag handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setStartX(e.clientX);
+    setDragOffset(0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging) return;
+    const diff = e.clientX - startX;
+    setDragOffset(diff);
+  };
+
+  const handleMouseUp = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+
+    // If dragged more than 100px, change slide
+    if (dragOffset > 100) {
+      goToPrevious();
+    } else if (dragOffset < -100) {
+      goToNext();
+    }
+    setDragOffset(0);
+  };
+
+  const handleMouseLeave = () => {
+    if (isDragging) {
+      setIsDragging(false);
+      setDragOffset(0);
+    }
+  };
+
+  // Touch handlers for mobile
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsDragging(true);
+    setStartX(e.touches[0].clientX);
+    setDragOffset(0);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging) return;
+    const diff = e.touches[0].clientX - startX;
+    setDragOffset(diff);
+  };
+
+  const handleTouchEnd = () => {
+    if (!isDragging) return;
+    setIsDragging(false);
+
+    if (dragOffset > 100) {
+      goToPrevious();
+    } else if (dragOffset < -100) {
+      goToNext();
+    }
+    setDragOffset(0);
+  };
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") goToPrevious();
+      if (e.key === "ArrowRight") goToNext();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [current]);
+
+  const currentSlide = slides[current];
+  const isVideo = currentSlide?.type === "video" || currentSlide?.src?.match(/\.(mp4|webm|mov|avi)$/i);
 
   return (
-    <div
-      className="relative w-full h-[80vmin] max-h-[600px] mx-auto"
-      aria-labelledby={`carousel-heading-${id}`}
-    >
-      <ul
-        className="absolute flex mx-auto transition-transform duration-1000 ease-in-out"
-        style={{
-          transform: `translateX(calc(50% - ${(current + 0.5) * 70}vmin - ${current}rem))`,
-        }}
+    <div className="relative w-full">
+      {/* Main carousel container */}
+      <div
+        ref={containerRef}
+        className="relative w-full max-w-4xl mx-auto aspect-video rounded-2xl overflow-hidden border border-white/10 shadow-2xl cursor-grab active:cursor-grabbing select-none"
+        onMouseDown={handleMouseDown}
+        onMouseMove={handleMouseMove}
+        onMouseUp={handleMouseUp}
+        onMouseLeave={handleMouseLeave}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
+        onClick={() => handleSlideClick(current)}
       >
-        {slides.map((slide, index) => (
-          <Slide
+        {/* Slides track - width is total slides * 100% */}
+        <div
+          className="flex h-full transition-transform duration-500 ease-out"
+          style={{
+            width: `${totalSlides * 100}%`,
+            transform: `translateX(calc(-${current * (100 / totalSlides)}% + ${isDragging ? dragOffset : 0}px))`,
+            transitionDuration: isDragging ? "0ms" : "500ms",
+          }}
+        >
+          {slides.map((slide, index) => (
+            <div
+              key={index}
+              className="h-full relative"
+              style={{ width: `${100 / totalSlides}%` }}
+            >
+              {slide.type === "video" || slide.src?.match(/\.(mp4|webm|mov|avi)$/i) ? (
+                <>
+                  <video
+                    src={slide.src}
+                    className="w-full h-full object-cover"
+                    muted
+                    loop
+                    playsInline
+                    autoPlay={index === current}
+                  />
+                  {/* Play button overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div className="w-20 h-20 rounded-full bg-black/60 backdrop-blur-sm border border-white/30 flex items-center justify-center">
+                      <Play className="w-10 h-10 text-white ml-1" fill="white" />
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <img
+                  src={slide.src}
+                  alt={slide.title}
+                  className="w-full h-full object-cover"
+                  draggable={false}
+                />
+              )}
+
+              {/* Gradient overlay for text */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+
+              {/* Title overlay */}
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <h3 className="text-2xl md:text-3xl font-display font-bold text-white">
+                      {slide.title}
+                    </h3>
+                    {slide.subtitle && (
+                      <p className="text-white/70 mt-1">{slide.subtitle}</p>
+                    )}
+                  </div>
+                  {slide.githubUrl && (
+                    <a
+                      href={slide.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center justify-center w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 shrink-0"
+                      title="View on GitHub"
+                    >
+                      <Github className="w-5 h-5" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Navigation buttons - on the sides */}
+      <button
+        onClick={(e) => { e.stopPropagation(); goToPrevious(); }}
+        className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-black/70 transition-all z-10"
+        aria-label="Previous slide"
+      >
+        <IconArrowNarrowLeft className="w-5 h-5 md:w-6 md:h-6" />
+      </button>
+
+      <button
+        onClick={(e) => { e.stopPropagation(); goToNext(); }}
+        className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white/80 hover:text-white hover:bg-black/70 transition-all z-10"
+        aria-label="Next slide"
+      >
+        <IconArrowNarrowRight className="w-5 h-5 md:w-6 md:h-6" />
+      </button>
+
+      {/* Pagination dots */}
+      <div className="flex items-center justify-center gap-2 mt-6">
+        {slides.map((_, index) => (
+          <button
             key={index}
-            slide={slide}
-            index={index}
-            current={current}
-            handleSlideClick={handleSlideClick}
+            onClick={() => goToSlide(index)}
+            className={`h-2 rounded-full transition-all duration-300 ${index === current
+              ? "w-8 bg-primary"
+              : "w-2 bg-white/30 hover:bg-white/50"
+              }`}
+            aria-label={`Go to slide ${index + 1}`}
           />
         ))}
-      </ul>
+      </div>
 
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3 z-20">
-        <CarouselControl
-          type="previous"
-          title="Go to previous slide"
-          handleClick={handlePreviousClick}
-        />
-
-        <CarouselControl
-          type="next"
-          title="Go to next slide"
-          handleClick={handleNextClick}
-        />
+      {/* Slide counter */}
+      <div className="text-center mt-2 text-sm text-muted-foreground">
+        {current + 1} / {totalSlides}
       </div>
     </div>
   );

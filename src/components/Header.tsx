@@ -21,7 +21,7 @@ export function Header() {
       transition={{ duration: 0.6 }}
       className="fixed top-0 left-0 right-0 z-50"
     >
-      <div className="mx-4 md:mx-8 mt-4">
+      <div className="mx-4 md:mx-28 mt-4">
         <nav className="glass-strong rounded-2xl px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Desktop Nav */}

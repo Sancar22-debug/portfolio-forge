@@ -1,11 +1,11 @@
-import * as React from "react";
-import { cn } from "@/lib/utils";
+import * as React from "react"
+import { cn } from "@/lib/utils"
 
 interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode;
-  pauseOnHover?: boolean;
-  direction?: "left" | "right";
-  speed?: number;
+  children: React.ReactNode
+  pauseOnHover?: boolean
+  direction?: "left" | "right"
+  speed?: number
 }
 
 export function Marquee({
@@ -18,15 +18,18 @@ export function Marquee({
 }: MarqueeProps) {
   return (
     <div
-      className={cn("w-full overflow-hidden z-10", className)}
+      className={cn(
+        "w-full overflow-hidden z-10",
+        className
+      )}
       {...props}
     >
-      <div className="relative flex max-w-[90vw] overflow-hidden py-5">
+      <div className="relative flex w-full overflow-hidden">
         <div
           className={cn(
             "flex w-max animate-marquee",
             pauseOnHover && "hover:[animation-play-state:paused]",
-            direction === "right" && "[animation-direction:reverse]"
+            direction === "right" && "animate-marquee-reverse"
           )}
           style={{ "--duration": `${speed}s` } as React.CSSProperties}
         >
@@ -35,5 +38,5 @@ export function Marquee({
         </div>
       </div>
     </div>
-  );
+  )
 }

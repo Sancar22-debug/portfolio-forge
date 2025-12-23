@@ -1,82 +1,253 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Gamepad2, Globe, Rocket, Brain, BarChart3 } from "lucide-react";
+import { Gamepad2, Rocket, Brain, Monitor, Github } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ProjectCarousel } from "@/components/ui/project-carousel";
+import { MediaLightbox, useLightbox, type MediaItem } from "@/components/ui/media-lightbox";
 
-type Category = "roblox" | "frontend" | "saas" | "ai" | "datavis";
+// Roblox work images
+import rbx1 from "@/assets/rbx work/1.png";
+import rbx2 from "@/assets/rbx work/2.png";
+import rbx3 from "@/assets/rbx work/3.png";
+import rbx4 from "@/assets/rbx work/4.png";
+import rbx5 from "@/assets/rbx work/5.png";
+import rbx6 from "@/assets/rbx work/6.png";
+import rbx7 from "@/assets/rbx work/7.png";
+import rbx8 from "@/assets/rbx work/8.png";
+import rbx9 from "@/assets/rbx work/9.png";
+import rbx10 from "@/assets/rbx work/10.png";
+import rbx11 from "@/assets/rbx work/11.png";
+import rbx12 from "@/assets/rbx work/12.png";
+import rbx13 from "@/assets/rbx work/13.png";
+import rbxVideo from "@/assets/rbx work/9dDLNB8UBTXPEjr9wEik5g.mp4";
+
+import frontendImg1 from "@/assets/frontend work/Screenshot 2025-12-23 213135.png";
+import frontendImg2 from "@/assets/frontend work/Screenshot 2025-12-23 213154.png";
+import frontendImg3 from "@/assets/frontend work/Screenshot 2025-12-23 213214.png";
+import frontendVideo from "@/assets/frontend work/video.mp4";
+
+import bazaraiVideo from "@/assets/Videos/Bazarai.mp4";
+import eposVideo from "@/assets/Videos/EPOS_Video.mp4";
+import exoplanetVideo from "@/assets/Videos/exoplanet.mp4";
+import imageinsightVideo from "@/assets/Videos/imageinsight.mp4";
+import robloxCVVideo from "@/assets/Videos/robloxCV.mp4";
+import securityCVVideo from "@/assets/Videos/securityCV.mp4";
+import violenceCVVideo from "@/assets/Videos/violenceCV.mp4";
+import EposuniVid from "@/assets/Videos/EPOSUnity.mp4";
+
+type Category = "roblox" | "frontend" | "saas" | "ai";
 
 interface ProjectSlide {
   title: string;
   subtitle?: string;
+  description?: string;
   src: string;
   category: Category[];
+  type?: "image" | "video";
+  githubUrl?: string;
 }
 
 const projectSlides: ProjectSlide[] = [
+  // Roblox Projects
   {
-    title: "Bazar.ai",
-    subtitle: "Top 50 / 400 Startups • Kyrgyzstan",
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop",
-    category: ["saas", "ai"],
-  },
-  {
-    title: "EPOS Game",
-    subtitle: "2D Pixel Game • Kyrgyz Culture & History",
-    src: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&auto=format&fit=crop",
+    title: "Modern Building",
+    subtitle: "Futuristic Building Architecture",
+    src: rbx1,
     category: ["roblox"],
   },
   {
-    title: "NASA Space Apps",
-    subtitle: "Global Nominee 2025",
-    src: "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&auto=format&fit=crop",
-    category: ["frontend", "ai"],
+    title: "Building",
+    subtitle: "Building Architecture",
+    src: rbx2,
+    category: ["roblox"],
+  },
+  {
+    title: "Sci-Fi Tunnel Building",
+    subtitle: "Building Architecture",
+    src: rbx3,
+    category: ["roblox"],
+  },
+  {
+    title: "Environmental",
+    subtitle: "Environmental Designing",
+    src: rbx4,
+    category: ["roblox"],
+  },
+  {
+    title: "Environmental",
+    subtitle: "Environmental Designing",
+    src: rbx5,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Stud Building Architecture",
+    src: rbx6,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Stud Building Architecture",
+    src: rbx7,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Stud Building Architecture",
+    src: rbx8,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Low Poly Building",
+    src: rbx9,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Low Poly Building",
+    src: rbx10,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Low Poly Building Lobby",
+    src: rbx11,
+    category: ["roblox"],
+  },
+  {
+    title: "Environment",
+    subtitle: "Low Poly Building Environment",
+    src: rbx13,
+    category: ["roblox"],
+  },
+  {
+    title: "Zombie System",
+    subtitle: "Modified Zombie System With Customized Zombies",
+    src: rbxVideo,
+    category: ["roblox"],
+    type: "video",
+  },
+
+  // Frontend Projects
+  {
+    title: "Copy Design",
+    src: frontendImg1,
+    category: ["frontend"]
+  },
+  {
+    title: "Copy Design",
+    src: frontendImg2,
+    category: ["frontend"]
+  },
+  {
+    title: "Copy Design VS main",
+    src: frontendImg3,
+    category: ["frontend"]
+  },
+  {
+    title: "Copy Design",
+    src: frontendVideo,
+    category: ["frontend"],
+    type: "video"
+  },
+
+  // AI & ML Projects
+  {
+    title: "Bazar.AI",
+    subtitle: "AI-Powered smart notebook for salespeople",
+    src: bazaraiVideo,
+    category: ["saas"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Bazar.AI",
+  },
+  {
+    title: "EPOS",
+    subtitle: "Kurultai EPOS project frontend website",
+    src: eposVideo,
+    category: ["frontend"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/EPOS_by_kurultai",
+  },
+  {
+    title: "Exoplanet Classifier ML",
+    src: exoplanetVideo,
+    category: ["ai", "saas"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/nasa-spaceapps-exoplanet",
   },
   {
     title: "Image Insight Analyzer",
-    subtitle: "Computer Vision • ML Pipeline",
-    src: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=800&auto=format&fit=crop",
-    category: ["ai", "datavis"],
-  },
-  {
-    title: "Roblox Games",
-    subtitle: "200K+ Total Visits",
-    src: "https://images.unsplash.com/photo-1493711662062-fa541f7f32c2?w=800&auto=format&fit=crop",
-    category: ["roblox"],
-  },
-  {
-    title: "ICPC Regional",
-    subtitle: "Top 30 Kyrgyzstan • Algorithms",
-    src: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&auto=format&fit=crop",
+    src: imageinsightVideo,
     category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/image_insight_analyzer",
   },
   {
-    title: "Data Visualization",
-    subtitle: "Pandas • Matplotlib • Insights",
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop",
-    category: ["datavis", "ai"],
+    title: "Roblox CV",
+    subtitle: "Computer Vision integrated on Roblox",
+    src: robloxCVVideo,
+    category: ["ai", "roblox"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Roblox_CV-School-Project",
+  },
+  {
+    title: "Security CV",
+    subtitle: "Security Camera Computer Vision",
+    src: securityCVVideo,
+    category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Security_system_CV",
+  },
+  {
+    title: "Violence Detection",
+    subtitle: "AI Violence Detection System",
+    src: violenceCVVideo,
+    category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Violence_Detection_CV",
+  },
+  {
+    title: "EPOS Game",
+    subtitle: "EPOS Game made by Unity",
+    src: EposuniVid,
+    category: ["saas"],
+    type: "video",
   },
 ];
 
+
 const categories: { value: Category; label: string; icon: React.ReactNode }[] = [
-  { value: "roblox", label: "Roblox", icon: <Gamepad2 size={16} /> },
-  { value: "frontend", label: "Frontend", icon: <Globe size={16} /> },
-  { value: "saas", label: "SaaS", icon: <Rocket size={16} /> },
   { value: "ai", label: "AI & ML", icon: <Brain size={16} /> },
-  { value: "datavis", label: "Data Viz", icon: <BarChart3 size={16} /> },
+  { value: "saas", label: "SaaS", icon: <Rocket size={16} /> },
+  { value: "roblox", label: "Roblox", icon: <Gamepad2 size={16} /> },
+  { value: "frontend", label: "Frontend", icon: <Monitor size={16} /> },
 ];
 
 export function Portfolio() {
-  const [activeCategory, setActiveCategory] = useState<Category | null>(null);
+  const [activeCategory, setActiveCategory] = useState<Category | null>("ai");
 
   const filteredSlides = activeCategory
     ? projectSlides.filter((slide) => slide.category.includes(activeCategory))
     : projectSlides;
 
+  // Convert to MediaItem for lightbox
+  const mediaItems: MediaItem[] = filteredSlides.map((slide) => ({
+    title: slide.title,
+    description: slide.subtitle || slide.description,
+    src: slide.src,
+    type: slide.type,
+    githubUrl: slide.githubUrl,
+  }));
+
+  const { isOpen, currentIndex, openLightbox, closeLightbox, navigateTo } = useLightbox(mediaItems);
+
   const carouselSlides = filteredSlides.map((slide) => ({
     title: slide.title,
     subtitle: slide.subtitle,
     src: slide.src,
+    type: slide.type,
+    githubUrl: slide.githubUrl,
   }));
 
   return (
@@ -106,11 +277,11 @@ export function Portfolio() {
           {categories.map((cat) => (
             <button
               key={cat.value}
-              onClick={() => setActiveCategory(activeCategory === cat.value ? null : cat.value)}
+              onClick={() => setActiveCategory(cat.value)}
               className={cn(
-                "inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300",
+                "inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium transition-all duration-300",
                 activeCategory === cat.value
-                  ? "bg-primary text-primary-foreground"
+                  ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
                   : "glass hover:bg-card/80 text-muted-foreground hover:text-foreground"
               )}
             >
@@ -122,14 +293,29 @@ export function Portfolio() {
 
         {/* Project Carousel */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          key={activeCategory} // Reset animation on category change
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4 }}
         >
-          <ProjectCarousel slides={carouselSlides} />
+          {carouselSlides.length > 0 ? (
+            <ProjectCarousel slides={carouselSlides} onSlideClick={openLightbox} />
+          ) : (
+            <div className="h-[400px] flex items-center justify-center text-muted-foreground">
+              No projects in this category yet.
+            </div>
+          )}
         </motion.div>
       </div>
+
+      {/* Lightbox Modal */}
+      <MediaLightbox
+        items={mediaItems}
+        currentIndex={currentIndex}
+        isOpen={isOpen}
+        onClose={closeLightbox}
+        onNavigate={navigateTo}
+      />
     </section>
   );
 }

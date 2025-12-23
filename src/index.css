@@ -44,6 +44,10 @@
     --shadow-glow: 0 0 60px hsl(180 70% 50% / 0.15);
     --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.4);
 
+    /* Sky colors for Marquee */
+    --sky-400: #38bdf8;
+    --sky-500: #0ea5e9;
+
     /* Font families */
     --font-display: 'Syne', sans-serif;
     --font-body: 'Inter', sans-serif;

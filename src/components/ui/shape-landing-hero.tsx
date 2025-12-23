@@ -154,7 +154,7 @@ function HeroGeometric({
             </BlurFade>
 
             <BlurFade delay={0.5} inView>
-              <div className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 font-light">
+              <div className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 font-light min-h-[40px] flex items-center">
                 <TypewriterEffect words={roles} />
               </div>
             </BlurFade>

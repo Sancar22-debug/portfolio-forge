@@ -1,153 +1,85 @@
+// Tech Imports
+import python from "@/assets/techworkedwith/Python-logo-notext.svg.png";
+import csharp from "@/assets/techworkedwith/csharp-logo-265a149e.svg";
+import cplus from "@/assets/techworkedwith/ISO_C++_Logo.svg";
+import js from "@/assets/techworkedwith/img_javascript_480.jpg";
+import html from "@/assets/techworkedwith/HTML5_logo_and_wordmark.svg.png";
+import css from "@/assets/techworkedwith/Official_CSS_Logo.svg.png";
+import git from "@/assets/techworkedwith/18133.png";
+import github from "@/assets/techworkedwith/unnamed.png";
+import react from "@/assets/techworkedwith/React-icon.svg.png";
+import nextjs from "@/assets/techworkedwith/nextjs-icon-dark-background.png";
+import tailwind from "@/assets/techworkedwith/free-tailwind-icon@2x.png";
+import roblox from "@/assets/techworkedwith/Roblox_Studio_logo_-_2022.svg.png";
+import unity from "@/assets/techworkedwith/images.png";
+import excel from "@/assets/techworkedwith/Microsoft_Office_Excel_(2019–2025).svg.png";
+import powerbi from "@/assets/techworkedwith/New_Power_BI_Logo.svg.png";
+import pytorch from "@/assets/techworkedwith/PyTorch_logo_icon.svg.png";
+import matplotlib from "@/assets/techworkedwith/sphx_glr_logos2_003.webp";
+import numpy from "@/assets/techworkedwith/numpy-tutorial.svg";
+import pandas from "@/assets/techworkedwith/pandas-icon-logo-png_seeklogo-483545.png";
+import seaborn from "@/assets/techworkedwith/92254613-279c8000-ee9f-11ea-9b73-5622a7d95f3f.png";
+import sklearn from "@/assets/techworkedwith/Scikit_learn_logo_small.svg.png";
+import sql from "@/assets/techworkedwith/SQL.png";
+import django from "@/assets/techworkedwith/django.svg";
+import flask from "@/assets/techworkedwith/198-1983860_serving-raspberry-pi-with-flask-django-vs-flask.png";
+import fastapi from "@/assets/techworkedwith/fastapi.svg";
+import firebase from "@/assets/techworkedwith/68747470733a2f2f66697265626173652e676f6f676c652e636f6d2f646f776e6c6f6164732f6272616e642d67756964656c696e65732f5356472f6c6f676f2d6c6f676f6d61726b2e737667.svg";
+import vercel from "@/assets/techworkedwith/v0.png";
+import render from "@/assets/techworkedwith/Render-Logo.jpg";
+
 import { Marquee } from "@/components/ui/marquee";
 
-const TechLogos = {
-  python: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 255" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="python-blue" x1="12.959%" y1="12.039%" x2="79.639%" y2="78.201%">
-          <stop offset="0%" stopColor="#387EB8"/>
-          <stop offset="100%" stopColor="#366994"/>
-        </linearGradient>
-        <linearGradient id="python-yellow" x1="19.128%" y1="20.579%" x2="90.742%" y2="88.429%">
-          <stop offset="0%" stopColor="#FFE052"/>
-          <stop offset="100%" stopColor="#FFC331"/>
-        </linearGradient>
-      </defs>
-      <path d="M126.916.072c-64.832 0-60.784 28.115-60.784 28.115l.072 29.128h61.868v8.745H41.631S.145 61.355.145 126.77c0 65.417 36.21 63.097 36.21 63.097h21.61v-30.356s-1.165-36.21 35.632-36.21h61.362s34.475.557 34.475-33.319V33.97S194.67.072 126.916.072zM92.802 19.66a11.12 11.12 0 0 1 11.13 11.13 11.12 11.12 0 0 1-11.13 11.13 11.12 11.12 0 0 1-11.13-11.13 11.12 11.12 0 0 1 11.13-11.13z" fill="url(#python-blue)"/>
-      <path d="M128.757 254.126c64.832 0 60.784-28.115 60.784-28.115l-.072-29.127H127.6v-8.745h86.441s41.486 4.705 41.486-60.712c0-65.416-36.21-63.096-36.21-63.096h-21.61v30.355s1.165 36.21-35.632 36.21h-61.362s-34.475-.557-34.475 33.32v56.013s-5.235 33.897 62.518 33.897zm34.114-19.586a11.12 11.12 0 0 1-11.13-11.13 11.12 11.12 0 0 1 11.13-11.131 11.12 11.12 0 0 1 11.13 11.13 11.12 11.12 0 0 1-11.13 11.13z" fill="url(#python-yellow)"/>
-    </svg>
-  ),
-  react: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 24 24" fill="#61DAFB">
-      <path d="M12 9.861A2.139 2.139 0 1 0 12 14.139 2.139 2.139 0 1 0 12 9.861zM6.008 16.255l-.472-.12C2.018 15.246 0 13.737 0 11.996s2.018-3.25 5.536-4.139l.472-.119.133.468a23.53 23.53 0 0 0 1.363 3.578l.101.213-.101.213a23.307 23.307 0 0 0-1.363 3.578l-.133.467zM5.317 8.95c-2.674.751-4.315 1.9-4.315 3.046 0 1.145 1.641 2.294 4.315 3.046a24.95 24.95 0 0 1 1.182-3.046A24.752 24.752 0 0 1 5.317 8.95zM17.992 16.255l-.133-.469a23.357 23.357 0 0 0-1.364-3.577l-.101-.213.101-.213a23.42 23.42 0 0 0 1.364-3.578l.133-.468.473.119c3.517.889 5.535 2.398 5.535 4.14s-2.018 3.25-5.535 4.139l-.473.12zm-.491-4.259c.48 1.039.877 2.06 1.182 3.046 2.675-.752 4.315-1.901 4.315-3.046 0-1.146-1.641-2.294-4.315-3.046a24.788 24.788 0 0 1-1.182 3.046zM5.31 8.945l-.133-.467C4.188 4.992 4.488 2.494 6 1.622c1.483-.856 3.864.155 6.359 2.716l.34.349-.34.349a23.552 23.552 0 0 0-2.422 2.967l-.135.193-.235.02a23.657 23.657 0 0 0-3.785.61l-.472.119zm1.896-6.63c-.268 0-.505.058-.705.173-.994.573-1.17 2.565-.485 5.253a25.122 25.122 0 0 1 3.233-.501 24.847 24.847 0 0 1 2.052-2.544c-1.56-1.519-3.037-2.381-4.095-2.381zM18.69 8.945l-.472-.119a23.479 23.479 0 0 0-3.787-.61l-.234-.02-.135-.193a23.414 23.414 0 0 0-2.421-2.967l-.34-.349.34-.349C14.135 1.778 16.515.767 18 1.622c1.512.872 1.812 3.37.824 6.855l-.134.468zM14.75 7.24c1.142.104 2.227.273 3.234.501.685-2.688.509-4.68-.485-5.253-.988-.571-2.845.304-4.8 2.208A24.849 24.849 0 0 1 14.75 7.24zM18.69 22.054l-.134-.468c-.989-3.484-.688-5.983.824-6.854 1.484-.857 3.864.155 6.359 2.716l.34.348-.34.35a23.478 23.478 0 0 0-2.421 2.967l-.135.192-.234.02a23.558 23.558 0 0 0-3.787.61l-.472.12zm-.066-6.631c-.994.574-1.17 2.565-.485 5.254a25.02 25.02 0 0 1 3.233-.502 24.674 24.674 0 0 1 2.052-2.544c-1.56-1.519-3.037-2.381-4.095-2.381-.268 0-.505.058-.705.173zM5.31 22.054l-.472-.119c-3.518-.89-5.536-2.399-5.536-4.14s2.018-3.25 5.536-4.139l.472-.119.133.468a23.47 23.47 0 0 0 1.363 3.578l.101.212-.101.213a23.276 23.276 0 0 0-1.363 3.578l-.133.468zm-.491-4.26a24.686 24.686 0 0 1-1.182-3.046c-2.674.752-4.315 1.901-4.315 3.046 0 1.145 1.641 2.295 4.315 3.046.305-.987.702-2.007 1.182-3.046zM12 22.949l-.34-.349c-2.494-2.561-3.978-5.059-3.964-6.681.014-1.593 1.52-2.725 4.024-3.027l.28-.03.28.03c2.504.302 4.01 1.434 4.024 3.027.014 1.622-1.47 4.12-3.964 6.681l-.34.349zm-3.304-6.656c-.014 1.195 1.098 3.228 3.304 5.438 2.206-2.21 3.318-4.243 3.304-5.438-.014-1.17-1.152-2.045-3.304-2.298-2.152.253-3.29 1.128-3.304 2.298z"/>
-    </svg>
-  ),
-  typescript: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="256" height="256" rx="20" fill="#3178C6"/>
-      <path fillRule="evenodd" clipRule="evenodd" d="M150.518 200.475V232.044C155.388 234.55 161.284 236.426 168.205 237.672C175.126 238.918 182.531 239.541 190.42 239.541C198.099 239.541 205.324 238.797 212.095 237.31C218.866 235.822 224.717 233.375 229.647 229.968C234.577 226.561 238.429 222.048 241.203 216.428C243.977 210.808 245.364 203.817 245.364 195.456C245.364 189.472 244.548 184.158 242.916 179.515C241.284 174.872 238.903 170.753 235.773 167.157C232.643 163.561 228.808 160.29 224.268 157.345C219.728 154.399 214.556 151.604 208.752 148.959C204.423 147.011 200.596 145.112 197.271 143.263C193.946 141.413 191.172 139.538 188.948 137.636C186.725 135.734 185.026 133.719 183.852 131.593C182.677 129.466 182.09 127.106 182.09 124.513C182.09 122.129 182.604 119.995 183.633 118.11C184.661 116.226 186.172 114.618 188.166 113.285C190.159 111.953 192.587 110.914 195.449 110.168C198.311 109.422 201.576 109.049 205.244 109.049C207.821 109.049 210.519 109.249 213.338 109.649C216.157 110.049 218.976 110.652 221.795 111.459C224.614 112.266 227.373 113.277 230.071 114.493C232.769 115.709 235.253 117.128 237.52 118.752V88.4862C232.77 86.6728 227.475 85.3195 221.636 84.4262C215.797 83.5329 208.979 83.0862 201.181 83.0862C193.681 83.0862 186.558 83.8896 179.813 85.4962C173.068 87.1029 167.179 89.6529 162.147 93.1462C157.115 96.6396 153.157 101.183 150.273 106.776C147.389 112.37 145.947 119.176 145.947 127.196C145.947 137.483 148.994 146.252 155.088 153.503C161.181 160.753 170.456 166.933 182.912 172.043C187.431 173.991 191.53 175.938 195.208 177.884C198.887 179.831 202.045 181.841 204.683 183.914C207.321 185.988 209.378 188.199 210.854 190.548C212.33 192.897 213.068 195.509 213.068 198.384C213.068 200.631 212.59 202.703 211.634 204.601C210.678 206.499 209.193 208.141 207.178 209.527C205.163 210.913 202.648 212.001 199.631 212.791C196.615 213.582 193.046 213.977 188.926 213.977C181.787 213.977 174.665 212.706 167.56 210.163C160.455 207.621 154.123 204.005 148.563 199.315L150.518 200.475ZM108.322 115.024H145.532V89.4862H32V115.024H69.1053V231.541H108.322V115.024Z" fill="white"/>
-    </svg>
-  ),
-  javascript: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="256" height="256" fill="#F7DF1E"/>
-      <path d="M67.312 213.932L86.902 202.076C90.17 208.073 93.152 213.122 100.539 213.122C107.641 213.122 112.185 210.416 112.185 199.945V117.528H135.855V200.225C135.855 223.034 122.378 233.793 101.648 233.793C83.009 233.793 71.711 223.884 67.312 213.932ZM152.381 211.354L171.971 200.079C176.945 208.218 183.426 214.071 194.148 214.071C203.198 214.071 208.877 209.608 208.877 203.343C208.877 195.836 203.018 193.128 193.044 188.665L187.613 186.286C171.823 179.513 161.529 171.06 161.529 153.337C161.529 137.06 173.96 124.625 193.044 124.625C206.522 124.625 216.118 129.232 222.823 140.8L204.084 152.578C200.654 146.386 197.121 144.055 193.044 144.055C188.867 144.055 186.159 146.768 186.159 152.578C186.159 159.627 188.867 162.335 198.17 166.436L203.601 168.815C222.322 177.01 232.616 185.16 232.616 203.606C232.616 223.502 216.824 234.261 194.725 234.261C173.255 234.261 159.196 223.502 152.381 211.354Z" fill="#000"/>
-    </svg>
-  ),
-  nextjs: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <mask id="mask0_408_134" style={{maskType: "alpha"}} maskUnits="userSpaceOnUse" x="0" y="0" width="180" height="180">
-        <circle cx="90" cy="90" r="90" fill="black"/>
-      </mask>
-      <g mask="url(#mask0_408_134)">
-        <circle cx="90" cy="90" r="90" fill="black"/>
-        <path d="M149.508 157.52L69.142 54H54V125.97H66.1136V69.3836L139.999 164.845C143.333 162.614 146.509 160.165 149.508 157.52Z" fill="url(#paint0_linear_408_134)"/>
-        <rect x="115" y="54" width="12" height="72" fill="url(#paint1_linear_408_134)"/>
-      </g>
-      <defs>
-        <linearGradient id="paint0_linear_408_134" x1="109" y1="116.5" x2="144.5" y2="160.5" gradientUnits="userSpaceOnUse">
-          <stop stopColor="white"/>
-          <stop offset="1" stopColor="white" stopOpacity="0"/>
-        </linearGradient>
-        <linearGradient id="paint1_linear_408_134" x1="121" y1="54" x2="120.799" y2="106.875" gradientUnits="userSpaceOnUse">
-          <stop stopColor="white"/>
-          <stop offset="1" stopColor="white" stopOpacity="0"/>
-        </linearGradient>
-      </defs>
-    </svg>
-  ),
-  tailwind: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 154" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M128 0C93.867 0 72.533 17.067 64 51.2C76.8 34.133 91.733 27.733 108.8 32C118.537 34.453 125.6 41.653 133.333 49.547C145.867 62.347 160.267 77 192 77C226.133 77 247.467 59.933 256 25.8C243.2 42.867 228.267 49.267 211.2 45C201.463 42.547 194.4 35.347 186.667 27.453C174.133 14.653 159.733 0 128 0ZM64 77C29.867 77 8.533 94.067 0 128.2C12.8 111.133 27.733 104.733 44.8 109C54.537 111.453 61.6 118.653 69.333 126.547C81.867 139.347 96.267 154 128 154C162.133 154 183.467 136.933 192 102.8C179.2 119.867 164.267 126.267 147.2 122C137.463 119.547 130.4 112.347 122.667 104.453C110.133 91.653 95.733 77 64 77Z" fill="url(#paint0_linear_2204_541)"/>
-      <defs>
-        <linearGradient id="paint0_linear_2204_541" x1="-7.852" y1="47.685" x2="194.285" y2="196.522" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#2298BD"/>
-          <stop offset="1" stopColor="#0ED7B5"/>
-        </linearGradient>
-      </defs>
-    </svg>
-  ),
-  pytorch: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 310" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M128.004 0L41.021 87.445C-13.674 142.588-13.674 233.133 41.021 288.276C95.716 343.419 185.45 343.419 240.145 288.276C294.84 233.133 294.84 142.588 240.145 87.445L128.004 0ZM109.088 228.438C97.267 228.438 87.686 218.811 87.686 206.934C87.686 195.058 97.267 185.431 109.088 185.431C120.908 185.431 130.49 195.058 130.49 206.934C130.49 218.811 120.908 228.438 109.088 228.438Z" fill="#EE4C2C"/>
-    </svg>
-  ),
-  cpp: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 288" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M255.569 84.452C255.567 79.147 254.129 73.959 251.424 69.462C248.719 64.965 244.851 61.335 240.2 58.921L142.148 4.016C137.503 1.562 132.3 0.265 126.998 0.254C121.696 0.243 116.488 1.518 111.831 3.953L14.151 58.858C9.499 61.27 5.627 64.902 2.925 69.405C0.223 73.908 -0.209 79.106 0.055 84.411L0.014 203.549C0.012 208.862 1.453 214.057 4.165 218.558C6.877 223.059 10.756 226.689 15.421 229.098L113.049 284.514C117.696 286.986 122.906 288.291 128.215 288.291C133.524 288.291 138.734 286.986 143.381 284.514L240.2 229.234C244.864 226.825 248.743 223.195 251.455 218.694C254.167 214.193 255.608 208.998 255.606 203.685L255.569 84.452Z" fill="#659AD2"/>
-      <path d="M128.182 143.241L0.025 84.452C0.023 79.16 1.461 73.978 4.163 69.49C6.865 65.002 10.726 61.379 15.375 58.969L113.027 4.065C117.681 1.587 122.908 0.275 128.231 0.274L128.182 143.241Z" fill="#00599C"/>
-      <path d="M255.569 84.452C255.567 79.147 254.129 73.959 251.424 69.462C248.719 64.965 244.851 61.335 240.2 58.921L142.148 4.016C137.503 1.562 132.3 0.265 126.998 0.254L128.182 143.241L255.606 203.685C255.608 208.998 254.167 214.193 251.455 218.694L128.182 143.241L255.569 84.452Z" fill="#004482"/>
-      <path d="M128.182 143.241L0.055 203.549C0.057 208.862 1.498 214.057 4.21 218.558L128.182 143.241Z" fill="#00599C"/>
-      <path d="M128.182 143.241L255.606 203.685C255.604 208.97 254.164 214.139 251.455 218.617L128.182 143.241Z" fill="#00599C"/>
-      <path d="M128.182 143.241V288.291C133.491 288.291 138.701 286.986 143.348 284.514L240.2 229.234C244.864 226.825 248.743 223.195 251.455 218.694L128.182 143.241Z" fill="#659AD2"/>
-      <path d="M128.182 143.241V288.291C122.873 288.291 117.663 286.986 113.016 284.514L15.388 229.098C10.723 226.689 6.844 223.059 4.132 218.558L128.182 143.241Z" fill="#00599C"/>
-      <path d="M187.598 143.241H175.158V130.801H162.718V143.241H150.278V155.681H162.718V168.121H175.158V155.681H187.598V143.241Z" fill="white"/>
-      <path d="M225.158 143.241H212.718V130.801H200.278V143.241H187.838V155.681H200.278V168.121H212.718V155.681H225.158V143.241Z" fill="white"/>
-    </svg>
-  ),
-  git: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M251.172 116.594L139.4 4.828C133.629 -0.943 124.343 -0.943 118.565 4.828L95.174 28.22L124.95 58C131.169 55.903 138.313 57.408 143.11 62.207C147.934 67.034 149.424 74.262 147.245 80.517L175.953 109.227C182.206 107.045 189.44 108.543 194.261 113.367C201.156 120.261 201.156 131.361 194.261 138.262C187.36 145.155 176.266 145.155 169.364 138.262C164.267 133.163 162.858 125.672 165.4 119.274L138.597 92.471L138.591 149.652C140.318 150.506 141.952 151.628 143.415 153.091C150.314 159.99 150.314 171.087 143.415 177.99C136.515 184.883 125.416 184.883 118.519 177.99C111.625 171.087 111.625 159.99 118.519 153.091C120.296 151.316 122.339 149.973 124.528 149.066V91.202C122.339 90.293 120.304 88.953 118.519 87.168C113.369 82.026 111.985 74.441 114.604 68.007L85.31 38.716L4.828 119.2C-0.943 124.969 -0.943 134.26 4.828 140.038L116.594 251.808C122.365 257.579 131.657 257.579 137.433 251.808L251.172 138.066C256.943 132.288 256.943 122.999 251.172 116.594Z" fill="#F05133"/>
-    </svg>
-  ),
-  django: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 326" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M114.784 0H152.928V244.464C134.976 247.984 121.696 249.264 105.952 249.264C45.456 249.264 15.792 219.968 15.792 162.304C15.792 106.576 47.712 72.688 101.072 72.688C107.344 72.688 111.552 73.296 114.784 74.528V0ZM114.784 110.912C111.168 109.584 107.456 108.832 102.032 108.832C75.584 108.832 58.672 128.016 58.672 161.088C58.672 193.392 74.576 212.128 101.84 212.128C106.112 212.128 110.128 211.888 114.784 211.264V110.912Z" fill="#092E20"/>
-      <path d="M218.736 72.896H256V325.664H218.736V72.896Z" fill="#092E20"/>
-      <path d="M218.736 0H256V46.848H218.736V0Z" fill="#092E20"/>
-    </svg>
-  ),
-  fastapi: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="128" cy="128" r="128" fill="#05998B"/>
-      <path d="M128.381 52.8756L79.4395 103.076H115.629L73.1426 166.761L176.619 103.076H134.132L173.367 52.8756H128.381Z" fill="white"/>
-      <path d="M134.132 103.076L115.629 103.076L79.4395 103.076L134.132 150.073L173.367 203.124L115.629 203.124L73.1426 166.761L115.629 103.076L134.132 103.076Z" fill="white"/>
-    </svg>
-  ),
-  pandas: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 282" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M79.593 0V55.7H120.49V0H79.593ZM79.593 83.548V197.608H120.49V83.548H79.593ZM79.593 225.46V281.16H120.49V225.46H79.593Z" fill="#130754"/>
-      <path d="M135.51 28.276V112.22H176.41V28.276H135.51ZM135.51 140.13V169.69H176.41V140.13H135.51ZM135.51 197.6V253.3H176.41V197.6H135.51Z" fill="#130754"/>
-      <path d="M191.43 56.176V112.22H232.33V56.176H191.43ZM191.43 140.13V197.6H232.33V140.13H191.43Z" fill="#FFCA00"/>
-      <path d="M23.673 56.176V112.22H64.573V56.176H23.673ZM23.673 140.13V197.6H64.573V140.13H23.673Z" fill="#E70488"/>
-    </svg>
-  ),
-  sql: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="256" height="256" rx="20" fill="#0078D4"/>
-      <path d="M128 35C75.5 35 33 56.8 33 84V172C33 199.2 75.5 221 128 221C180.5 221 223 199.2 223 172V84C223 56.8 180.5 35 128 35Z" fill="#1A1A1A"/>
-      <ellipse cx="128" cy="84" rx="95" ry="49" fill="#0078D4"/>
-      <path d="M128 133C75.5 133 33 111.2 33 84V172C33 199.2 75.5 221 128 221C180.5 221 223 199.2 223 172V84C223 111.2 180.5 133 128 133Z" fill="#50E6FF"/>
-    </svg>
-  ),
-  roblox: () => (
-    <svg className="h-12 w-auto" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="256" height="256" rx="20" fill="#000"/>
-      <path d="M53.5 38L38 218L202.5 218L218 38L53.5 38Z" fill="white"/>
-      <path d="M90 90L90 166L166 166L166 90L90 90Z" fill="black"/>
-      <path d="M108 108L108 148L148 148L148 108L108 108Z" fill="white"/>
-    </svg>
-  ),
-};
+const techStack = [
+  { name: "Python", icon: python },
+  { name: "C#", icon: csharp },
+  { name: "C++", icon: cplus },
+  { name: "JavaScript", icon: js },
+  { name: "HTML5", icon: html },
+  { name: "CSS3", icon: css },
+  { name: "Git", icon: git },
+  { name: "React.JS", icon: react },
+  { name: "Next.JS", icon: nextjs },
+  { name: "Tailwind CSS", icon: tailwind },
+  { name: "Roblox Studio", icon: roblox },
+  { name: "Unity", icon: unity },
+  { name: "Excel", icon: excel },
+  { name: "PowerBI", icon: powerbi },
+  { name: "PyTorch", icon: pytorch },
+  { name: "Matplotlib", icon: matplotlib },
+  { name: "NumPy", icon: numpy },
+  { name: "Pandas", icon: pandas },
+  { name: "Seaborn", icon: seaborn },
+  { name: "Scikit Learn", icon: sklearn },
+  { name: "SQL", icon: sql },
+  { name: "Django", icon: django },
+  { name: "Flask", icon: flask },
+  { name: "FastAPI", icon: fastapi },
+  { name: "GitHub", icon: github },
+  { name: "Firebase", icon: firebase },
+  { name: "Vercel", icon: vercel },
+  { name: "Render", icon: render },
+];
 
 export function TechMarquee() {
-  // Remove Next.js and Lua from the marquee
-  const excludeKeys = ['nextjs', 'lua'];
-  const techs = Object.entries(TechLogos).filter(([key]) => !excludeKeys.includes(key));
-
   return (
-    <div className="py-16 border-y border-border/30">
-      <div className="container mx-auto px-4 md:px-6 mb-8">
-        <p className="text-center text-muted-foreground text-sm uppercase tracking-widest">Technologies I Worked With</p>
+    <div className="pt-4 pb-20 border-y border-white/5 bg-black/20 backdrop-blur-sm">
+      <div className="container mx-auto px-4 md:px-6 mb-12">
+        <p className="text-center text-muted-foreground text-xs uppercase tracking-[0.2em] font-medium">Technologies I Worked With</p>
       </div>
-      <div className="flex justify-center">
-        <Marquee pauseOnHover speed={40} className="max-w-6xl mx-auto">
-          {techs.map(([name, Logo]) => (
+
+      <div className="flex justify-center w-full">
+        <Marquee speed={80} className="w-full">
+          {techStack.map((tech, index) => (
             <div
-              key={name}
-              className="mx-8 flex items-center justify-center opacity-70 hover:opacity-100 transition-opacity"
+              key={index}
+              className="relative h-14 w-28 mx-6 flex items-center justify-center transition-transform duration-300"
             >
-              <Logo />
+              <img
+                src={tech.icon}
+                alt={tech.name}
+                className="h-full w-full object-contain opacity-90 hover:opacity-100 transition-opacity"
+              />
             </div>
           ))}
         </Marquee>
