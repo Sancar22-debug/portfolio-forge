@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ChevronLeft, ChevronRight, Play, Github } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Github, Loader2 } from "lucide-react";
 
 export interface MediaItem {
     src: string;
@@ -26,7 +26,13 @@ export function MediaLightbox({
     onClose,
     onNavigate,
 }: MediaLightboxProps) {
+    const [isMediaLoading, setIsMediaLoading] = useState(true);
     const currentItem = items[currentIndex];
+
+    // Reset loading state when navigating
+    useEffect(() => {
+        setIsMediaLoading(true);
+    }, [currentIndex]);
 
     const handlePrevious = useCallback(() => {
         const newIndex = currentIndex === 0 ? items.length - 1 : currentIndex - 1;
@@ -103,13 +109,26 @@ export function MediaLightbox({
 
                         {/* Media Display */}
                         <div className="relative rounded-2xl overflow-hidden bg-card/50 border border-white/10 shadow-2xl">
+                            {/* Loading indicator */}
+                            {isMediaLoading && (
+                                <div className="absolute inset-0 flex items-center justify-center bg-card/80 z-10">
+                                    <div className="flex flex-col items-center gap-3">
+                                        <Loader2 className="w-10 h-10 text-primary animate-spin" />
+                                        <span className="text-sm text-muted-foreground">Loading...</span>
+                                    </div>
+                                </div>
+                            )}
+
                             {isVideo ? (
                                 <video
                                     key={currentItem.src}
                                     src={currentItem.src}
                                     controls
                                     autoPlay
-                                    className="w-full max-h-[70vh] object-contain bg-black"
+                                    preload="metadata"
+                                    className={`w-full max-h-[70vh] object-contain bg-black transition-opacity duration-300 ${isMediaLoading ? 'opacity-0' : 'opacity-100'}`}
+                                    onCanPlay={() => setIsMediaLoading(false)}
+                                    onLoadedData={() => setIsMediaLoading(false)}
                                 >
                                     Your browser does not support the video tag.
                                 </video>
@@ -117,7 +136,10 @@ export function MediaLightbox({
                                 <img
                                     src={currentItem.src}
                                     alt={currentItem.title}
-                                    className="w-full max-h-[70vh] object-contain"
+                                    className={`w-full max-h-[70vh] object-contain transition-opacity duration-300 ${isMediaLoading ? 'opacity-0' : 'opacity-100'}`}
+                                    onLoad={() => setIsMediaLoading(false)}
+                                    loading="eager"
+                                    decoding="async"
                                 />
                             )}
 

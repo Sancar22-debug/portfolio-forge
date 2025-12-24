@@ -157,6 +157,7 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
                     loop
                     playsInline
                     autoPlay={index === current}
+                    preload={index === current || index === current + 1 || index === current - 1 ? "metadata" : "none"}
                   />
                   {/* Play button overlay */}
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -171,6 +172,8 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
                   alt={slide.title}
                   className="w-full h-full object-cover"
                   draggable={false}
+                  loading={index === current || index === current + 1 || index === current - 1 ? "eager" : "lazy"}
+                  decoding="async"
                 />
               )}
 
