@@ -139,10 +139,10 @@ function HeroGeometric({
       </div>
 
       <div className="relative z-10 container mx-auto px-4 md:px-6">
-        <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-4 mx-auto">
-          <div className="flex-1 text-left md:ml-8 lg:ml-16">
+        <div className="max-w-6xl w-full flex flex-col md:flex-row items-center justify-center md:justify-between gap-4 mx-auto">
+          <div className="flex-1 text-center md:text-left md:ml-8 lg:ml-16">
             <BlurFade delay={0.3} inView>
-              <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold mb-4 tracking-tight font-display">
+              <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold mb-3 md:mb-4 tracking-tight font-display">
                 <span className="bg-clip-text text-transparent bg-gradient-to-b from-foreground to-foreground/80">
                   {title1}
                 </span>
@@ -154,22 +154,22 @@ function HeroGeometric({
             </BlurFade>
 
             <BlurFade delay={0.5} inView>
-              <div className="text-xl sm:text-2xl md:text-3xl text-muted-foreground mb-8 font-light min-h-[40px] flex items-center">
+              <div className="text-lg sm:text-xl md:text-3xl text-muted-foreground mb-6 md:mb-8 font-light min-h-[36px] md:min-h-[40px] flex items-center justify-center md:justify-start">
                 <TypewriterEffect words={roles} />
               </div>
             </BlurFade>
 
             <BlurFade delay={0.7} inView>
-              <div className="flex flex-wrap gap-4 justify-start">
+              <div className="flex flex-wrap gap-3 md:gap-4 justify-center md:justify-start">
                 <a
                   href="#portfolio"
-                  className="px-8 py-4 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity"
+                  className="px-6 py-3 md:px-8 md:py-4 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity text-sm md:text-base"
                 >
                   View My Work
                 </a>
                 <a
                   href="#contact"
-                  className="px-8 py-4 rounded-full glass hover:bg-card/80 transition-colors font-medium"
+                  className="px-6 py-3 md:px-8 md:py-4 rounded-full glass hover:bg-card/80 transition-colors font-medium text-sm md:text-base"
                 >
                   Get in Touch
                 </a>
@@ -178,11 +178,11 @@ function HeroGeometric({
           </div>
 
           <BlurFade delay={0.4} inView>
-            <div className="flex-shrink-0 md:mr-8 lg:mr-16">
+            <div className="hidden md:block flex-shrink-0 md:mr-8 lg:mr-16">
               <img
                 src={profilePhoto}
                 alt="Sanzhar Ilichbekov"
-                className="w-72 h-auto md:w-80 lg:w-96 object-contain drop-shadow-2xl"
+                className="w-80 lg:w-96 h-auto object-contain drop-shadow-2xl"
               />
             </div>
           </BlurFade>
