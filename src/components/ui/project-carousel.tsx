@@ -1,13 +1,14 @@
 "use client";
 import { IconArrowNarrowRight, IconArrowNarrowLeft } from "@tabler/icons-react";
 import { useState, useRef, useEffect } from "react";
-import { Play, Github } from "lucide-react";
+import { Play, Github, ExternalLink, Loader2 } from "lucide-react";
 
 interface SlideData {
   title: string;
   subtitle?: string;
   src: string;
-  type?: "image" | "video";
+  type?: "image" | "video" | "website";
+  websiteUrl?: string;
   githubUrl?: string;
 }
 
@@ -21,6 +22,7 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
+  const [iframeLoading, setIframeLoading] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const totalSlides = slides.length;
@@ -105,7 +107,6 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
     setDragOffset(0);
   };
 
-  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "ArrowLeft") goToPrevious();
@@ -113,6 +114,10 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [current]);
+
+  useEffect(() => {
+    setIframeLoading(true);
   }, [current]);
 
   const currentSlide = slides[current];
@@ -148,7 +153,34 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
               className="h-full relative"
               style={{ width: `${100 / totalSlides}%` }}
             >
-              {slide.type === "video" || slide.src?.match(/\.(mp4|webm|mov|avi)$/i) ? (
+              {slide.type === "website" ? (
+                index === current ? (
+                  <div className="w-full h-full relative">
+                    {iframeLoading && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-[#0d0f14]/80 backdrop-blur-sm z-10">
+                        <div className="flex flex-col items-center gap-3">
+                          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+                          <span className="text-xs text-muted-foreground font-medium">Loading live website...</span>
+                        </div>
+                      </div>
+                    )}
+                    <iframe
+                      src={slide.websiteUrl}
+                      className="w-full h-full border-0 pointer-events-none bg-white transition-opacity duration-300"
+                      onLoad={() => setIframeLoading(false)}
+                      title={slide.title}
+                    />
+                  </div>
+                ) : (
+                  <img
+                    src={slide.src}
+                    alt={slide.title}
+                    className="w-full h-full object-cover"
+                    draggable={false}
+                    loading="lazy"
+                  />
+                )
+              ) : slide.type === "video" || slide.src?.match(/\.(mp4|webm|mov|avi)$/i) ? (
                 <>
                   <video
                     src={slide.src}
@@ -191,18 +223,32 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
                       <p className="text-white/70 mt-1 text-sm md:text-base truncate">{slide.subtitle}</p>
                     )}
                   </div>
-                  {slide.githubUrl && (
-                    <a
-                      href={slide.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:scale-110 transition-all duration-200 shrink-0"
-                      title="View on GitHub"
-                    >
-                      <Github className="w-4 h-4 md:w-5 md:h-5" />
-                    </a>
-                  )}
+                  <div className="flex gap-2 shrink-0">
+                    {slide.githubUrl && (
+                      <a
+                        href={slide.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white hover:bg-white/20 hover:scale-110 transition-all duration-200"
+                        title="View on GitHub"
+                      >
+                        <Github className="w-4 h-4 md:w-5 md:h-5" />
+                      </a>
+                    )}
+                    {slide.websiteUrl && (
+                      <a
+                        href={slide.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex items-center justify-center w-9 h-9 md:w-10 md:h-10 rounded-full bg-primary/80 backdrop-blur-sm border border-primary/30 text-white hover:bg-primary hover:scale-110 transition-all duration-200"
+                        title="Visit Live Website"
+                      >
+                        <ExternalLink className="w-4 h-4 md:w-5 md:h-5" />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

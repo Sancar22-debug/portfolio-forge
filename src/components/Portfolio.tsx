@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Gamepad2, Rocket, Brain, Monitor, Github } from "lucide-react";
+import { Gamepad2, Rocket, Brain, Monitor, Github, Building2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ProjectCarousel } from "@/components/ui/project-carousel";
 import { MediaLightbox, useLightbox, type MediaItem } from "@/components/ui/media-lightbox";
@@ -35,7 +35,11 @@ import securityCVVideo from "@/assets/Videos/securityCV.mp4";
 import violenceCVVideo from "@/assets/Videos/violenceCV.mp4";
 import EposuniVid from "@/assets/Videos/EPOSUnity.mp4";
 
-type Category = "roblox" | "frontend" | "saas" | "ai";
+// Commercial work screenshots
+import delegationImg from "@/assets/commercial work/delegation.svg";
+import uniqumImg from "@/assets/commercial work/uniqum.svg";
+
+type Category = "roblox" | "frontend" | "saas" | "ai" | "commercial";
 
 interface ProjectSlide {
   title: string;
@@ -43,11 +47,97 @@ interface ProjectSlide {
   description?: string;
   src: string;
   category: Category[];
-  type?: "image" | "video";
+  type?: "image" | "video" | "website";
+  websiteUrl?: string;
   githubUrl?: string;
 }
 
 const projectSlides: ProjectSlide[] = [
+  // AI & ML Projects (most technically impressive)
+  {
+    title: "Violence Detection",
+    subtitle: "AI Violence Detection System",
+    src: violenceCVVideo,
+    category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Violence_Detection_CV",
+  },
+  {
+    title: "Security CV",
+    subtitle: "Security Camera Computer Vision",
+    src: securityCVVideo,
+    category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Security_system_CV",
+  },
+  {
+    title: "Roblox CV",
+    subtitle: "Computer Vision integrated on Roblox",
+    src: robloxCVVideo,
+    category: ["ai", "roblox"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Roblox_CV-School-Project",
+  },
+  {
+    title: "Image Insight Analyzer",
+    subtitle: "AI image analysis tool",
+    src: imageinsightVideo,
+    category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/image_insight_analyzer",
+  },
+  {
+    title: "Exoplanet Classifier ML",
+    subtitle: "NASA Space Apps - ML exoplanet detection",
+    src: exoplanetVideo,
+    category: ["ai"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/nasa-spaceapps-exoplanet",
+  },
+  {
+    title: "Bazar.AI",
+    subtitle: "AI-Powered smart notebook for salespeople",
+    src: bazaraiVideo,
+    category: ["saas"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/Bazar.AI",
+  },
+
+  // Commercial Projects
+  {
+    title: "Delegation.kg",
+    subtitle: "Official Kyrgyzstan Delegation Website",
+    src: delegationImg,
+    websiteUrl: "https://www.delegation.kg/",
+    category: ["commercial"],
+    type: "website",
+  },
+  {
+    title: "Uniqum Sport",
+    subtitle: "Sport Center Uniqum Website",
+    src: uniqumImg,
+    websiteUrl: "https://uniqumsport.kg/",
+    category: ["commercial"],
+    type: "website",
+  },
+
+  // SaaS & Product Projects
+  {
+    title: "EPOS",
+    subtitle: "Kurultai EPOS project frontend website",
+    src: eposVideo,
+    category: ["frontend"],
+    type: "video",
+    githubUrl: "https://github.com/Sancar22-debug/EPOS_by_kurultai",
+  },
+  {
+    title: "EPOS Game",
+    subtitle: "EPOS Game made by Unity",
+    src: EposuniVid,
+    category: ["saas"],
+    type: "video",
+  },
+
   // Roblox Projects
   {
     title: "Modern Building",
@@ -56,15 +146,15 @@ const projectSlides: ProjectSlide[] = [
     category: ["roblox"],
   },
   {
-    title: "Building",
-    subtitle: "Building Architecture",
-    src: rbx2,
-    category: ["roblox"],
-  },
-  {
     title: "Sci-Fi Tunnel Building",
     subtitle: "Building Architecture",
     src: rbx3,
+    category: ["roblox"],
+  },
+  {
+    title: "Building",
+    subtitle: "Building Architecture",
+    src: rbx2,
     category: ["roblox"],
   },
   {
@@ -129,7 +219,7 @@ const projectSlides: ProjectSlide[] = [
     type: "video",
   },
 
-  // Frontend Projects
+  // Frontend Design Work
   {
     title: "Copy Design",
     src: frontendImg1,
@@ -151,74 +241,12 @@ const projectSlides: ProjectSlide[] = [
     category: ["frontend"],
     type: "video"
   },
-
-  // AI & ML Projects
-  {
-    title: "Bazar.AI",
-    subtitle: "AI-Powered smart notebook for salespeople",
-    src: bazaraiVideo,
-    category: ["saas"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/Bazar.AI",
-  },
-  {
-    title: "EPOS",
-    subtitle: "Kurultai EPOS project frontend website",
-    src: eposVideo,
-    category: ["frontend"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/EPOS_by_kurultai",
-  },
-  {
-    title: "Exoplanet Classifier ML",
-    src: exoplanetVideo,
-    category: ["ai", "saas"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/nasa-spaceapps-exoplanet",
-  },
-  {
-    title: "Image Insight Analyzer",
-    src: imageinsightVideo,
-    category: ["ai"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/image_insight_analyzer",
-  },
-  {
-    title: "Roblox CV",
-    subtitle: "Computer Vision integrated on Roblox",
-    src: robloxCVVideo,
-    category: ["ai", "roblox"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/Roblox_CV-School-Project",
-  },
-  {
-    title: "Security CV",
-    subtitle: "Security Camera Computer Vision",
-    src: securityCVVideo,
-    category: ["ai"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/Security_system_CV",
-  },
-  {
-    title: "Violence Detection",
-    subtitle: "AI Violence Detection System",
-    src: violenceCVVideo,
-    category: ["ai"],
-    type: "video",
-    githubUrl: "https://github.com/Sancar22-debug/Violence_Detection_CV",
-  },
-  {
-    title: "EPOS Game",
-    subtitle: "EPOS Game made by Unity",
-    src: EposuniVid,
-    category: ["saas"],
-    type: "video",
-  },
 ];
 
 
 const categories: { value: Category; label: string; icon: React.ReactNode }[] = [
   { value: "ai", label: "AI & ML", icon: <Brain size={16} /> },
+  { value: "commercial", label: "Commercial", icon: <Building2 size={16} /> },
   { value: "saas", label: "SaaS", icon: <Rocket size={16} /> },
   { value: "roblox", label: "Roblox", icon: <Gamepad2 size={16} /> },
   { value: "frontend", label: "Frontend", icon: <Monitor size={16} /> },
@@ -237,6 +265,7 @@ export function Portfolio() {
     description: slide.subtitle || slide.description,
     src: slide.src,
     type: slide.type,
+    websiteUrl: slide.websiteUrl,
     githubUrl: slide.githubUrl,
   }));
 
@@ -247,6 +276,7 @@ export function Portfolio() {
     subtitle: slide.subtitle,
     src: slide.src,
     type: slide.type,
+    websiteUrl: slide.websiteUrl,
     githubUrl: slide.githubUrl,
   }));
 
