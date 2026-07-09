@@ -1,13 +1,14 @@
 "use client";
 import { IconArrowNarrowRight, IconArrowNarrowLeft } from "@tabler/icons-react";
 import { useState, useRef, useEffect } from "react";
-import { Play, Github, ExternalLink, Loader2 } from "lucide-react";
+import { Github, ExternalLink } from "lucide-react";
 
 interface SlideData {
   title: string;
   subtitle?: string;
   src: string;
-  type?: "image" | "video" | "website";
+  type?: "image" | "video";
+  fit?: "cover" | "contain";
   websiteUrl?: string;
   githubUrl?: string;
 }
@@ -22,7 +23,6 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [dragOffset, setDragOffset] = useState(0);
-  const [iframeLoading, setIframeLoading] = useState(true);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const totalSlides = slides.length;
@@ -116,12 +116,14 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [current]);
 
-  useEffect(() => {
-    setIframeLoading(true);
-  }, [current]);
-
-  const currentSlide = slides[current];
-  const isVideo = currentSlide?.type === "video" || currentSlide?.src?.match(/\.(mp4|webm|mov|avi)$/i);
+  const isNearbySlide = (index: number) => {
+    if (totalSlides <= 3) return true;
+    return (
+      index === current ||
+      index === (current + 1) % totalSlides ||
+      index === (current - 1 + totalSlides) % totalSlides
+    );
+  };
 
   return (
     <div className="relative w-full">
@@ -147,67 +149,38 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
             transitionDuration: isDragging ? "0ms" : "500ms",
           }}
         >
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className="h-full relative"
-              style={{ width: `${100 / totalSlides}%` }}
-            >
-              {slide.type === "website" ? (
-                index === current ? (
-                  <div className="w-full h-full relative">
-                    {iframeLoading && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-[#0d0f14]/80 backdrop-blur-sm z-10">
-                        <div className="flex flex-col items-center gap-3">
-                          <Loader2 className="w-8 h-8 text-primary animate-spin" />
-                          <span className="text-xs text-muted-foreground font-medium">Loading live website...</span>
-                        </div>
-                      </div>
-                    )}
-                    <iframe
-                      src={slide.websiteUrl}
-                      className="w-full h-full border-0 pointer-events-none bg-white transition-opacity duration-300"
-                      onLoad={() => setIframeLoading(false)}
-                      title={slide.title}
-                    />
-                  </div>
-                ) : (
-                  <img
-                    src={slide.src}
-                    alt={slide.title}
-                    className="w-full h-full object-cover"
-                    draggable={false}
-                    loading="lazy"
-                  />
-                )
-              ) : slide.type === "video" || slide.src?.match(/\.(mp4|webm|mov|avi)$/i) ? (
-                <>
+          {slides.map((slide, index) => {
+            const isVideoSlide = slide.type === "video" || slide.src?.match(/\.(mp4|webm|mov|avi)$/i);
+            const shouldLoadMedia = isNearbySlide(index);
+            const imageFitClass = slide.fit === "contain" ? "object-contain bg-white" : "object-cover";
+
+            return (
+              <div
+                key={index}
+                className="h-full relative"
+                style={{ width: `${100 / totalSlides}%` }}
+              >
+                {isVideoSlide ? (
                   <video
-                    src={slide.src}
-                    className="w-full h-full object-cover"
+                    src={shouldLoadMedia ? slide.src : undefined}
+                    className="w-full h-full object-cover bg-black"
                     muted
                     loop
                     playsInline
                     autoPlay={index === current}
-                    preload={index === current || index === current + 1 || index === current - 1 ? "metadata" : "none"}
+                    preload={shouldLoadMedia ? "metadata" : "none"}
+                    aria-label={slide.title}
                   />
-                  {/* Play button overlay */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-20 h-20 rounded-full bg-black/60 backdrop-blur-sm border border-white/30 flex items-center justify-center">
-                      <Play className="w-10 h-10 text-white ml-1" fill="white" />
-                    </div>
-                  </div>
-                </>
-              ) : (
-                <img
-                  src={slide.src}
-                  alt={slide.title}
-                  className="w-full h-full object-cover"
-                  draggable={false}
-                  loading={index === current || index === current + 1 || index === current - 1 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              )}
+                ) : (
+                  <img
+                    src={slide.src}
+                    alt={slide.title}
+                    className={`w-full h-full ${imageFitClass}`}
+                    draggable={false}
+                    loading={shouldLoadMedia ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                )}
 
               {/* Gradient overlay for text */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
@@ -252,7 +225,8 @@ export function ProjectCarousel({ slides, onSlideClick }: ProjectCarouselProps) 
                 </div>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

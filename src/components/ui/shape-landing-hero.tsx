@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { TypewriterEffect } from "./typewriter-effect";
 import { BlurFade } from "./blur-fade";
-import profilePhoto from "@/assets/profile-photo.png";
+import profilePhoto from "@/assets/profile-photo.webp";
 
 function ElegantShape({
   className,

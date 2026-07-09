@@ -1,6 +1,5 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
-import { Play } from "lucide-react";
 
 interface OptimizedVideoProps {
     src: string;
@@ -9,7 +8,6 @@ interface OptimizedVideoProps {
     muted?: boolean;
     loop?: boolean;
     playsInline?: boolean;
-    showPlayButton?: boolean;
     priority?: boolean;
     onLoad?: () => void;
 }
@@ -21,13 +19,11 @@ export function OptimizedVideo({
     muted = true,
     loop = true,
     playsInline = true,
-    showPlayButton = true,
     priority = false,
     onLoad,
 }: OptimizedVideoProps) {
     const [isLoaded, setIsLoaded] = useState(false);
     const [isInView, setIsInView] = useState(priority);
-    const [hasStartedPlaying, setHasStartedPlaying] = useState(false);
     const containerRef = useRef<HTMLDivElement>(null);
     const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -68,7 +64,6 @@ export function OptimizedVideo({
                     videoRef.current.play().catch(() => {
                         // Ignore autoplay errors (browser restrictions)
                     });
-                    setHasStartedPlaying(true);
                 } else if (videoRef.current) {
                     videoRef.current.pause();
                 }
@@ -125,14 +120,6 @@ export function OptimizedVideo({
                 />
             )}
 
-            {/* Play button overlay - shown when loaded and showPlayButton is true */}
-            {isLoaded && showPlayButton && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-20 h-20 rounded-full bg-black/60 backdrop-blur-sm border border-white/30 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                        <Play className="w-10 h-10 text-white ml-1" fill="white" />
-                    </div>
-                </div>
-            )}
         </div>
     );
 }

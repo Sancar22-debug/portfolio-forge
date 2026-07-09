@@ -4,12 +4,12 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { OrbitalClock } from "@/components/ui/orbital-clock";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 import kurultaiLogo from "@/assets/kurultai-logo.png";
-import demoday from "@/assets/Gallery/Demoday1-517.jpg";
-import photo1 from "@/assets/Gallery/photo_5352747248166572288_y.jpg";
-import photo2 from "@/assets/Gallery/photo_5352747248166572289_y.jpg";
-import photo3 from "@/assets/Gallery/photo_5352747248166572290_y.jpg";
-import photo4 from "@/assets/Gallery/photo_5352747248166572292_y.jpg";
-import photo5 from "@/assets/Gallery/photo_5352747248166572307_y.jpg";
+import demoday from "@/assets/Gallery/Demoday1-517.webp";
+import photo1 from "@/assets/Gallery/photo_5352747248166572288_y.webp";
+import photo2 from "@/assets/Gallery/photo_5352747248166572289_y.webp";
+import photo3 from "@/assets/Gallery/photo_5352747248166572290_y.webp";
+import photo4 from "@/assets/Gallery/photo_5352747248166572292_y.webp";
+import photo5 from "@/assets/Gallery/photo_5352747248166572307_y.webp";
 
 // Simple gallery images array
 const galleryImages = [demoday, photo1, photo2, photo3, photo4, photo5];

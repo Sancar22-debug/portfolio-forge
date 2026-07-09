@@ -6,24 +6,24 @@ import { ProjectCarousel } from "@/components/ui/project-carousel";
 import { MediaLightbox, useLightbox, type MediaItem } from "@/components/ui/media-lightbox";
 
 // Roblox work images
-import rbx1 from "@/assets/rbx work/1.png";
-import rbx2 from "@/assets/rbx work/2.png";
-import rbx3 from "@/assets/rbx work/3.png";
-import rbx4 from "@/assets/rbx work/4.png";
-import rbx5 from "@/assets/rbx work/5.png";
-import rbx6 from "@/assets/rbx work/6.png";
-import rbx7 from "@/assets/rbx work/7.png";
-import rbx8 from "@/assets/rbx work/8.png";
-import rbx9 from "@/assets/rbx work/9.png";
-import rbx10 from "@/assets/rbx work/10.png";
-import rbx11 from "@/assets/rbx work/11.png";
-import rbx12 from "@/assets/rbx work/12.png";
-import rbx13 from "@/assets/rbx work/13.png";
+import rbx1 from "@/assets/rbx work/1.webp";
+import rbx2 from "@/assets/rbx work/2.webp";
+import rbx3 from "@/assets/rbx work/3.webp";
+import rbx4 from "@/assets/rbx work/4.webp";
+import rbx5 from "@/assets/rbx work/5.webp";
+import rbx6 from "@/assets/rbx work/6.webp";
+import rbx7 from "@/assets/rbx work/7.webp";
+import rbx8 from "@/assets/rbx work/8.webp";
+import rbx9 from "@/assets/rbx work/9.webp";
+import rbx10 from "@/assets/rbx work/10.webp";
+import rbx11 from "@/assets/rbx work/11.webp";
+import rbx12 from "@/assets/rbx work/12.webp";
+import rbx13 from "@/assets/rbx work/13.webp";
 import rbxVideo from "@/assets/rbx work/9dDLNB8UBTXPEjr9wEik5g.mp4";
 
-import frontendImg1 from "@/assets/frontend work/Screenshot 2025-12-23 213135.png";
-import frontendImg2 from "@/assets/frontend work/Screenshot 2025-12-23 213154.png";
-import frontendImg3 from "@/assets/frontend work/Screenshot 2025-12-23 213214.png";
+import frontendImg1 from "@/assets/frontend work/Screenshot 2025-12-23 213135.webp";
+import frontendImg2 from "@/assets/frontend work/Screenshot 2025-12-23 213154.webp";
+import frontendImg3 from "@/assets/frontend work/Screenshot 2025-12-23 213214.webp";
 import frontendVideo from "@/assets/frontend work/video.mp4";
 
 import bazaraiVideo from "@/assets/Videos/Bazarai.mp4";
@@ -36,8 +36,9 @@ import violenceCVVideo from "@/assets/Videos/violenceCV.mp4";
 import EposuniVid from "@/assets/Videos/EPOSUnity.mp4";
 
 // Commercial work screenshots
-import delegationImg from "@/assets/commercial work/delegation.svg";
-import uniqumImg from "@/assets/commercial work/uniqum.svg";
+import delegationImg from "@/assets/commercial work/delegation.webp";
+import dominantImg from "@/assets/commercial work/dominant.webp";
+import artskyImg from "@/assets/commercial work/artsky.webp";
 
 type Category = "roblox" | "frontend" | "saas" | "ai" | "commercial";
 
@@ -47,7 +48,8 @@ interface ProjectSlide {
   description?: string;
   src: string;
   category: Category[];
-  type?: "image" | "video" | "website";
+  type?: "image" | "video";
+  fit?: "cover" | "contain";
   websiteUrl?: string;
   githubUrl?: string;
 }
@@ -110,15 +112,26 @@ const projectSlides: ProjectSlide[] = [
     src: delegationImg,
     websiteUrl: "https://www.delegation.kg/",
     category: ["commercial"],
-    type: "website",
+    type: "image",
+    fit: "cover",
   },
   {
-    title: "Uniqum Sport",
-    subtitle: "Sport Center Uniqum Website",
-    src: uniqumImg,
-    websiteUrl: "https://uniqumsport.kg/",
+    title: "Dominant.kg",
+    subtitle: "Commercial website for Dominant.kg",
+    src: dominantImg,
+    websiteUrl: "https://dominant.kg/",
     category: ["commercial"],
-    type: "website",
+    type: "image",
+    fit: "cover",
+  },
+  {
+    title: "Artsky.kg",
+    subtitle: "Commercial website for Artsky.kg",
+    src: artskyImg,
+    websiteUrl: "https://artsky.kg/",
+    category: ["commercial"],
+    type: "image",
+    fit: "cover",
   },
 
   // SaaS & Product Projects
@@ -265,17 +278,30 @@ export function Portfolio() {
     description: slide.subtitle || slide.description,
     src: slide.src,
     type: slide.type,
+    fit: slide.fit,
     websiteUrl: slide.websiteUrl,
     githubUrl: slide.githubUrl,
   }));
 
   const { isOpen, currentIndex, openLightbox, closeLightbox, navigateTo } = useLightbox(mediaItems);
 
+  const handleSlideClick = (index: number) => {
+    const slide = filteredSlides[index];
+
+    if (activeCategory === "commercial" && slide?.websiteUrl) {
+      window.open(slide.websiteUrl, "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    openLightbox(index);
+  };
+
   const carouselSlides = filteredSlides.map((slide) => ({
     title: slide.title,
     subtitle: slide.subtitle,
     src: slide.src,
     type: slide.type,
+    fit: slide.fit,
     websiteUrl: slide.websiteUrl,
     githubUrl: slide.githubUrl,
   }));
@@ -331,7 +357,7 @@ export function Portfolio() {
           transition={{ duration: 0.4 }}
         >
           {carouselSlides.length > 0 ? (
-            <ProjectCarousel slides={carouselSlides} onSlideClick={openLightbox} />
+            <ProjectCarousel slides={carouselSlides} onSlideClick={handleSlideClick} />
           ) : (
             <div className="h-[400px] flex items-center justify-center text-muted-foreground">
               No projects in this category yet.
