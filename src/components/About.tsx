@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import { Trophy, Code, GraduationCap, Briefcase, Languages, Heart, Gamepad2, MapPin, Image } from "lucide-react";
+import { Trophy, Code, GraduationCap, Briefcase, Languages, Heart, MapPin, Image } from "lucide-react";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { OrbitalClock } from "@/components/ui/orbital-clock";
 import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
-import kurultaiLogo from "@/assets/kurultai-logo.png";
 import demoday from "@/assets/Gallery/Demoday1-517.webp";
 import photo1 from "@/assets/Gallery/photo_5352747248166572288_y.webp";
 import photo2 from "@/assets/Gallery/photo_5352747248166572289_y.webp";
@@ -66,40 +65,69 @@ export function About() {
               className="h-full min-h-[200px] flex flex-col items-center justify-center py-8"
               spotlightColor="rgba(99, 102, 241, 0.15)"
             >
-              <OrbitalClock />
+              <OrbitalClock timezone="Asia/Shanghai" label="Nanjing, China" />
               <div className="flex items-center gap-2 mt-4 text-muted-foreground text-sm">
                 <MapPin size={14} />
-                <span>Based in Bishkek</span>
+                <span>Based in Nanjing, China</span>
               </div>
             </SpotlightCard>
           </motion.div>
 
-          {/* Current Project: EPOS */}
+          {/* Education */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-2"
           >
-            <SpotlightCard
-              className="h-full min-h-[200px]"
-              spotlightColor="rgba(236, 72, 153, 0.15)"
-            >
-              <div className="flex items-center gap-3 mb-4">
-                <img src={kurultaiLogo} alt="Kurultai" className="w-12 h-12 rounded-xl object-contain" />
+            <SpotlightCard className="h-full min-h-[200px]" spotlightColor="rgba(34, 197, 94, 0.15)">
+              <div className="flex items-center gap-2 mb-4">
+                <GraduationCap className="text-primary" size={20} />
+                <h3 className="font-display font-semibold">Education</h3>
+              </div>
+              <div className="space-y-3 text-sm">
                 <div>
-                  <h3 className="font-display font-semibold text-lg">Kurultai Startup</h3>
-                  <p className="text-muted-foreground text-sm">Software Engineer • Current</p>
+                  <p className="font-medium">Nanjing Tech University</p>
+                  <p className="text-muted-foreground text-xs">Computer Science & Technology • Current</p>
+                </div>
+                <div>
+                  <p className="font-medium">TSI AUCA</p>
+                  <p className="text-muted-foreground text-xs">Software Eng • GPA 3.4</p>
+                </div>
+                <div>
+                  <p className="font-medium">Carlisle High School, USA</p>
+                  <p className="text-muted-foreground text-xs">GPA 3.65 • Honor Roll</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2 mb-3">
-                <Gamepad2 className="text-primary" size={18} />
-                <span className="font-medium">EPOS Project</span>
+            </SpotlightCard>
+          </motion.div>
+
+          {/* Experience */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+          >
+            <SpotlightCard className="h-full min-h-[200px]" spotlightColor="rgba(168, 85, 247, 0.15)">
+              <div className="flex items-center gap-2 mb-4">
+                <Briefcase className="text-primary" size={20} />
+                <h3 className="font-display font-semibold">Experience</h3>
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
-                2D pixel game exploring Kyrgyz culture & history through interactive gameplay.
-              </p>
+              <div className="space-y-3 text-sm">
+                <div>
+                  <p className="font-medium">Kurultai Startup</p>
+                  <p className="text-muted-foreground text-xs">Software Engineer • EPOS Project</p>
+                </div>
+                <div>
+                  <p className="font-medium">Roblox Developer</p>
+                  <p className="text-muted-foreground text-xs">200K+ visits • $250+</p>
+                </div>
+                <div>
+                  <p className="font-medium">Tutor, Informatics</p>
+                  <p className="text-muted-foreground text-xs">50+ students • TSI AUCA</p>
+                </div>
+              </div>
             </SpotlightCard>
           </motion.div>
 
@@ -108,7 +136,7 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
           >
             <SpotlightCard
               className="h-full min-h-[200px]"
@@ -128,65 +156,15 @@ export function About() {
             </SpotlightCard>
           </motion.div>
 
-          {/* Education */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-          >
-            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(34, 197, 94, 0.15)">
-              <div className="flex items-center gap-2 mb-4">
-                <GraduationCap className="text-primary" size={20} />
-                <h3 className="font-display font-semibold">Education</h3>
-              </div>
-              <div className="space-y-3 text-sm">
-                <div>
-                  <p className="font-medium">TSI AUCA</p>
-                  <p className="text-muted-foreground text-xs">Software Eng • GPA 3.4</p>
-                </div>
-                <div>
-                  <p className="font-medium">Carlisle High School, USA</p>
-                  <p className="text-muted-foreground text-xs">GPA 3.65 • Honor Roll</p>
-                </div>
-              </div>
-            </SpotlightCard>
-          </motion.div>
-
-          {/* Experience */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(168, 85, 247, 0.15)">
-              <div className="flex items-center gap-2 mb-4">
-                <Briefcase className="text-primary" size={20} />
-                <h3 className="font-display font-semibold">Experience</h3>
-              </div>
-              <div className="space-y-3 text-sm">
-                <div>
-                  <p className="font-medium">Roblox Developer</p>
-                  <p className="text-muted-foreground text-xs">200K+ visits • $250+</p>
-                </div>
-                <div>
-                  <p className="font-medium">Tutor, Informatics</p>
-                  <p className="text-muted-foreground text-xs">50+ students • TSI AUCA</p>
-                </div>
-              </div>
-            </SpotlightCard>
-          </motion.div>
-
           {/* Tech Stack */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="lg:col-span-2"
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="md:col-span-2 lg:col-span-2"
           >
-            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(59, 130, 246, 0.15)">
+            <SpotlightCard className="h-full min-h-[200px]" spotlightColor="rgba(59, 130, 246, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Code className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Tech Stack</h3>
@@ -209,9 +187,9 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
           >
-            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(14, 165, 233, 0.15)">
+            <SpotlightCard className="h-full min-h-[200px]" spotlightColor="rgba(14, 165, 233, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Languages className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Languages</h3>
@@ -232,17 +210,16 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.45 }}
-            className="lg:col-span-3"
+            transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <SpotlightCard className="min-h-[200px]" spotlightColor="rgba(244, 63, 94, 0.15)">
+            <SpotlightCard className="h-full min-h-[200px]" spotlightColor="rgba(244, 63, 94, 0.15)">
               <div className="flex items-center gap-2 mb-4">
                 <Heart className="text-primary" size={20} />
                 <h3 className="font-display font-semibold">Interests</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {["Cybersecurity", "Game Dev", "3D Modeling", "Startups", "Martial Arts", "Football", "Komuz"].map((interest) => (
-                  <span key={interest} className="px-4 py-2 rounded-full glass text-sm hover:bg-muted/50 transition-colors">
+                  <span key={interest} className="px-3 py-2 rounded-full glass text-sm hover:bg-muted/50 transition-colors">
                     {interest}
                   </span>
                 ))}

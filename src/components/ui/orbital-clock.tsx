@@ -8,7 +8,7 @@ interface OrbitalClockProps {
   label?: string;
 }
 
-export function OrbitalClock({ timezone = "Asia/Bishkek", label = "Bishkek, Kyrgyzstan" }: OrbitalClockProps) {
+export function OrbitalClock({ timezone = "Asia/Shanghai", label = "Nanjing, China" }: OrbitalClockProps) {
   const [time, setTime] = useState(new Date())
   const [isHovered, setIsHovered] = useState(false)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
